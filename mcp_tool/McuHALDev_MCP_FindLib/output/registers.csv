@@ -1,0 +1,9 @@
+﻿register,offset,reset,section,title
+GPIOx_CRL,0x000,0x4444 4444,8.2.1,端口配置低
+GPIOx_CRH,0x004,0x4444 4444,8.2.2,端口配置高
+GPIOx_IDR,0x008,0x0000,8.2.3,端口输入数据
+GPIOx_ODR,0x00C,0x0000 0000,8.2.4,端口输出数据
+GPIOx_BSRR,0x010,0x0000 0000,8.2.5,端口位设置/清除
+GPIOx_BRR,0x014,0x0000 0000,8.2.6,端口位清除
+GPIOx_LCKR,0x018,0x0000 0000,8.2.7,端口配置锁定
+AFIO_EVCR,0x000,0x0000 0000,8.4.1,事件控制

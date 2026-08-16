@@ -1,0 +1,5 @@
+# McuHALDev_MCP_Debug 依赖（与 MCP1 共用 mcp_tool\.venv，无需独立环境）
+# 若已装过 FindLib 的依赖，仅需补：pip install pyserial
+
+mcp>=2.0.0
+pyserial>=3.5

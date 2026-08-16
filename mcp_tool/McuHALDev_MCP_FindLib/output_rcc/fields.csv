@@ -1,0 +1,165 @@
+﻿register,field,bits,enum,description,role
+RCC_CR,,31:26,,保留，始终读为0。,flag
+RCC_CR,PLLRDY,25,,PLL时钟就绪标志 (PLL clock ready flag) PLL锁定后由硬件置’1’。 0：PLL未锁定； 1：PLL锁定。,flag
+RCC_CR,PLLON,24,,PLL使能 (PLL enable) 由软件置’1’或清零。 当进入待机和停止模式时，该位由硬件清零。当PLL时钟被用作或被选择将要作为系统时钟 时，该位不能被清零。 0：PLL关闭； 1：PLL使能。,config
+RCC_CR,,23:20,,保留，始终读为0。,flag
+RCC_CR,CSSON,19,,时钟安全系统使能 (Clock security system enable) 由软件置’1’或清零以使能时钟监测器。 0：时钟监测器关闭； 1：如果外部4-16MHz振荡器就绪，时钟监测器开启。,config
+RCC_CR,HSEBYP,18,,外部高速时钟旁路 (External high-speed clock bypass) 在调试模式下由软件置’1’或清零来旁路外部晶体振荡器。只有在外部4-16MHz振荡器关闭的情 况下，才能写入该位。 0：外部4-16MHz振荡器没有旁路； 1：外部4-16MHz外部晶体振荡器被旁路。,config
+RCC_CR,HSERDY,17,,外部高速时钟就绪标志 (External high-speed clock ready flag) 由硬件置’1’来指示外部4-16MHz振荡器已经稳定。在HSEON位清零后，该位需要6个外部4- 25MHz振荡器周期清零。 0：外部4-16MHz振荡器没有就绪； 1：外部4-16MHz振荡器就绪。,flag
+RCC_CR,HSEON,16,,外部高速时钟使能 (External high-speed clock enable) 由软件置’1’或清零。 当进入待机和停止模式时，该位由硬件清零，关闭4-16MHz外部振荡器。当外部4-16MHz振荡 器被用作或被选择将要作为系统时钟时，该位不能被清零。 0：HSE振荡器关闭； 1：HSE振荡器开启。,config
+RCC_CR,HSICAL[7:0],15:8,,内部高速时钟校准 (Internal high-speed clock calibration) 在系统启动时，这些位被自动初始化,config
+RCC_CR,HSITRIM[4:0],7:3,,内部高速时钟调整 (Internal high-speed clock trimming) 由软件写入来调整内部高速时钟，它们被叠加在HSICAL[5:0]数值上。 这些位在HSICAL[7:0]的基础上，让用户可以输入一个调整数值，根据电压和温度的变化调整 内部HSI RC振荡器的频率。 默认数值为16，可以把HSI调整到8MHz±1%；每步HSICAL的变化调整约40kHz。,config
+RCC_CR,,2,,保留，始终读为0。,flag
+RCC_CR,HSIRDY,1,,内部高速时钟就绪标志 (Internal high-speed clock ready flag) 由硬件置’1’来指示内部8MHz振荡器已经稳定。在HSION位清零后，该位需要6个内部8MHz振 荡器周期清零。 0：内部8MHz振荡器没有就绪； 1：内部8MHz振荡器就绪。,flag
+RCC_CR,HSION,0,,内部高速时钟使能 (Internal high-speed clock enable) 由软件置’1’或清零。 当从待机和停止模式返回或用作系统时钟的外部4-16MHz振荡器发生故障时，该位由硬件置’1’ 来启动内部8MHz的RC振荡器。当内部8MHz振荡器被直接或间接地用作或被选择将要作为系 统时钟时，该位不能被清零。 0：内部8MHz振荡器关闭； 1：内部8MHz振荡器开启。,config
+RCC_CFGR,,31:27,,保留，始终读为0。,flag
+RCC_CFGR,MCO,26:24,,微控制器时钟输出 (Microcontroller clock output) 由软件置’1’或清零。 0xx：没有时钟输出； 100：系统时钟(SYSCLK)输出； 101：内部RC振荡器时钟(HSI)输出； 110：外部振荡器时钟(HSE)输出； 111：PLL时钟2分频后输出。 注意：- 该时钟输出在启动和切换MCO时钟源时可能会被截断。 - 在系统时钟作为输出至MCO引脚时，请保证输出时钟频率不超过50MHz (I/O口最高频率)。,config
+RCC_CFGR,USBPRE,22,,USB预分频 (USB prescaler) 由软件置’1’或清’0’来产生48MHz的USB时钟。在RCC APB1ENR寄存器中使能USB时钟之 _ 前，必须保证该位已经有效。如果USB时钟被使能，该位不能被清零。 0：PLL时钟1.5倍分频作为USB时钟 1：PLL时钟直接作为USB时钟,config
+RCC_CFGR,PLLMUL,21:18,,PLL倍频系数 (PLL multiplication factor) 由软件设置来确定PLL倍频系数。只有在PLL关闭的情况下才可被写入。 注意：PLL的输出频率不能超过72MHz 0000：PLL 2倍频输出 1000：PLL 10倍频输出 0001：PLL 3倍频输出 1001：PLL 11倍频输出 0010：PLL 4倍频输出 1010：PLL 12倍频输出 0011：PLL 5倍频输出 1011：PLL 13倍频输出 0100：PLL 6倍频输出 1100：PLL 14倍频输出 0101：PLL 7倍频输出 1101：PLL 15倍频输出 0110：PLL 8倍频输出 1110：PLL 16倍频输出 0111：PLL 9倍频输出 1111：PLL 16倍频输出,config
+RCC_CFGR,PLLXTPRE,17,,HSE分频器作为PLL输入 (HSE divider for PLL entry) 由软件置’1’或清’0’来分频HSE后作为PLL输入时钟。只能在关闭PLL时才能写入此位。 0：HSE不分频 1：HSE 2分频,config
+RCC_CFGR,PLLSRC,16,,PLL输入时钟源 (PLL entry clock source) 由软件置’1’或清’0’来选择PLL输入时钟源。只能在关闭PLL时才能写入此位。 0：HSI振荡器时钟经2分频后作为PLL输入时钟 1：HSE时钟作为PLL输入时钟。,config
+RCC_CFGR,ADCPRE[1:0],15:14,00=PCLK2 2分频后作为ADC时钟;01=PCLK2 4分频后作为ADC时钟;10=PCLK2 6分频后作为ADC时钟;11=PCLK2 8分频后作为ADC时钟,ADC预分频 (ADC prescaler) 由软件置’1’或清’0’来确定ADC时钟频率 00：PCLK2 2分频后作为ADC时钟 01：PCLK2 4分频后作为ADC时钟 10：PCLK2 6分频后作为ADC时钟 11：PCLK2 8分频后作为ADC时钟,config
+RCC_CFGR,PPRE2[2:0],13:11,,高速APB预分频(APB2) (APB high-speed prescaler (APB2)) 由软件置’1’或清’0’来控制高速APB2时钟(PCLK2)的预分频系数。 0xx：HCLK不分频 100：HCLK 2分频 101：HCLK 4分频 110：HCLK 8分频 111：HCLK 16分频,config
+RCC_CFGR,PPRE1[2:0],10:8,,低速APB预分频(APB1) (APB low-speed prescaler (APB1)) 由软件置’1’或清’0’来控制低速APB1时钟(PCLK1)的预分频系数。 警告：软件必须保证APB1时钟频率不超过36MHz。 0xx：HCLK不分频 100：HCLK 2分频 101：HCLK 4分频 110：HCLK 8分频 111：HCLK 16分频,config
+RCC_CFGR,HPRE[3:0],7:4,,AHB预分频 (AHB Prescaler) 由软件置’1’或清’0’来控制AHB时钟的预分频系数。 0xxx：SYSCLK不分频 1000：SYSCLK 2分频 1100：SYSCLK 64分频 1001：SYSCLK 4分频 1101：SYSCLK 128分频 1010：SYSCLK 8分频 1110：SYSCLK 256分频 1011：SYSCLK 16分频 1111：SYSCLK 512分频 注意：当AHB时钟的预分频系数大于1时，必须开启预取缓冲器。详见闪存读取(第2.3.3节)。,config
+RCC_CFGR,SWS[1:0],3:2,00=HSI作为系统时钟；;01=HSE作为系统时钟；;10=PLL输出作为系统时钟；;11=不可用。,系统时钟切换状态 (System clock switch status) 由硬件置’1’或清’0’来指示哪一个时钟源被作为系统时钟。 00：HSI作为系统时钟； 01：HSE作为系统时钟； 10：PLL输出作为系统时钟； 11：不可用。,config
+RCC_CFGR,SW[1:0],1:0,00=HSI作为系统时钟；;01=HSE作为系统时钟；;10=PLL输出作为系统时钟；;11=不可用。,系统时钟切换 (System clock switch) 由软件置’1’或清’0’来选择系统时钟源。 在从停止或待机模式中返回时或直接或间接作为系统时钟的HSE出现故障时，由硬件强制选择 HSI作为系统时钟(如果时钟安全系统已经启动) 00：HSI作为系统时钟； 01：HSE作为系统时钟； 10：PLL输出作为系统时钟； 11：不可用。,config
+RCC_CIR,,31:24,,保留，始终读为0。,flag
+RCC_CIR,CSSC,23,,清除时钟安全系统中断 (Clock security system interrupt clear) 由软件置’1’来清除CSSF安全系统中断标志位CSSF。 0：无作用； 1：清除CSSF安全系统中断标志位。,flag
+RCC_CIR,,22:21,,保留，始终读为0。,flag
+RCC_CIR,PLLRDYC,20,,清除PLL就绪中断 (PLL ready interrupt clear) 由软件置’1’来清除PLL就绪中断标志位PLLRDYF。 0：无作用； 1：清除PLL就绪中断标志位PLLRDYF。,flag
+RCC_CIR,HSERDYC,19,,清除HSE就绪中断 (HSE ready interrupt clear) 由软件置’1’来清除HSE就绪中断标志位HSERDYF。 0：无作用； 1：清除HSE就绪中断标志位HSERDYF。,flag
+RCC_CIR,HSIRDYC,18,,清除HSI就绪中断 (HSI ready interrupt clear) 由软件置’1’来清除HSI就绪中断标志位HSIRDYF。 0：无作用； 1：清除HSI就绪中断标志位HSIRDYF。,flag
+RCC_CIR,LSERDYC,17,,清除LSE就绪中断 (LSE ready interrupt clear) 由软件置’1’来清除LSE就绪中断标志位LSERDYF。 0：无作用； 1：清除LSE就绪中断标志位LSERDYF。,flag
+RCC_CIR,LSIRDYC,16,,清除LSI就绪中断 (LSI ready interrupt clear) 由软件置’1’来清除LSI就绪中断标志位LSIRDYF。 0：无作用； 1：清除LSI就绪中断标志位LSIRDYF。,flag
+RCC_CIR,,15:13,,保留，始终读为0。,flag
+RCC_CIR,PLLRDYIE,12,,PLL就绪中断使能 (PLL ready interrupt enable) 由软件置’1’或清’0’来使能或关闭PLL就绪中断。 0：PLL就绪中断关闭； 1：PLL就绪中断使能。,config
+RCC_CIR,HSERDYIE,11,,HSE就绪中断使能 (HSE ready interrupt enable) 由软件置’1’或清’0’来使能或关闭外部4-16MHz振荡器就绪中断。 0：HSE就绪中断关闭； 1：HSE就绪中断使能。,config
+RCC_CIR,HSIRDYIE,10,,HSI就绪中断使能 (HSI ready interrupt enable) 由软件置’1’或清’0’来使能或关闭内部8MHz RC振荡器就绪中断。 0：HSI就绪中断关闭； 1：HSI就绪中断使能。,config
+RCC_CIR,LSERDYIE,9,,LSE就绪中断使能 (LSE ready interrupt enable) 由软件置’1’或清’0’来使能或关闭外部32kHz RC振荡器就绪中断。 0：LSE就绪中断关闭； 1：LSE就绪中断使能。,config
+RCC_CIR,LSIRDYIE,8,,LSI就绪中断使能 (LSI ready interrupt enable) 由软件置’1’或清’0’来使能或关闭内部40kHz RC振荡器就绪中断。 0：LSI就绪中断关闭； 1：LSI就绪中断使能。,config
+RCC_CIR,CSSF,7,,时钟安全系统中断标志 (Clock security system interrupt flag) 在外部4-16MHz振荡器时钟出现故障时，由硬件置’1’。 由软件通过置’1’ CSSC位来清除。 0：无HSE时钟失效产生的安全系统中断； 1：HSE时钟失效导致了时钟安全系统中断。,flag
+RCC_CIR,,6:5,,保留，始终读为0。,flag
+RCC_CIR,PLLRDYF,4,,PLL就绪中断标志 (PLL ready interrupt flag) 在PLL就绪且PLLRDYIE位被置’1’时，由硬件置’1’。 由软件通过置’1’ PLLRDYC位来清除。 0：无PLL上锁产生的时钟就绪中断； 1：PLL上锁导致时钟就绪中断。,flag
+RCC_CIR,HSERDYF,3,,HSE就绪中断标志 (HSE ready interrupt flag) 在外部低速时钟就绪且HSERDYIE位被置’1’时，由硬件置’1’。 由软件通过置’1’ HSERDYC位来清除。 0：无外部4-16MHz振荡器产生的时钟就绪中断； 1：外部4-16MHz振荡器导致时钟就绪中断。,flag
+RCC_CIR,HSIRDYF,2,,HSI就绪中断标志 (HSI ready interrupt flag) 在内部高速时钟就绪且HSIRDYIE位被置’1’时，由硬件置’1’。 由软件通过置’1’ HSIRDYC位来清除。 0：无内部8MHz RC振荡器产生的时钟就绪中断； 1：内部8MHz RC振荡器导致时钟就绪中断。,flag
+RCC_CIR,LSERDYF,1,,LSE就绪中断标志 (LSE ready interrupt flag) 在外部低速时钟就绪且LSERDYIE位被置’1’时，由硬件置’1’。 由软件通过置’1’ LSERDYC位来清除。 0：无外部32kHz振荡器产生的时钟就绪中断； 1：外部32kHz振荡器导致时钟就绪中断。,flag
+RCC_CIR,LSIRDYF,0,,LSI就绪中断标志 (LSI ready interrupt flag) 在内部低速时钟就绪且LSIRDYIE位被置’1’时，由硬件置’1’。 由软件通过置’1’ LSIRDYC位来清除。 0：无内部40kHz RC振荡器产生的时钟就绪中断； 1：内部40kHz RC振荡器导致时钟就绪中断。,flag
+RCC_APB2RSTR,,31:16,,保留，始终读为0。,flag
+RCC_APB2RSTR,ADC3RST,15,,ADC3接口复位 (ADC3 interface reset) 由软件置’1’或清’0’ 0：无作用； 1：复位ADC3接口。,config
+RCC_APB2RSTR,USART1RST,14,,USART1复位 (USART1 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位USART1。,config
+RCC_APB2RSTR,TIM8RST,13,,TIM8定时器复位 (TIM8 timer reset) 由软件置’1’或清’0’ 0：无作用； 1：复位TIM8定时器。,config
+RCC_APB2RSTR,SPI1RST,12,,SPI1复位 (SPI 1 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位SPI1。,config
+RCC_APB2RSTR,TIM1RST,11,,TIM1定时器复位 (TIM1 timer reset) 由软件置’1’或清’0’ 0：无作用； 1：复位TIM1定时器。,config
+RCC_APB2RSTR,ADC2RST,10,,ADC2接口复位 (ADC 2 interface reset) 由软件置’1’或清’0’ 0：无作用； 1：复位ADC2接口。,config
+RCC_APB2RSTR,ADC1RST,9,,ADC1接口复位 (ADC 1 interface reset) 由软件置’1’或清’0’ 0：无作用； 1：复位ADC1接口。,config
+RCC_APB2RSTR,IOPGRST,8,,IO端口G复位 (IO port G reset) 由软件置’1’或清’0’ 0：无作用； 1：复位IO端口G。,config
+RCC_APB2RSTR,IOPFRST,7,,IO端口F复位 (IO port F reset) 由软件置’1’或清’0’ 0：无作用； 1：复位IO端口F。,config
+RCC_APB2RSTR,IOPERST,6,,IO端口E复位 (IO port E reset) 由软件置’1’或清’0’ 0：无作用； 1：复位IO端口E。,config
+RCC_APB2RSTR,IOPDRST,5,,IO端口D复位 (IO port D reset) 由软件置’1’或清’0’ 0：无作用； 1：复位IO端口D。,config
+RCC_APB2RSTR,IOPCRST,4,,IO端口C复位 (IO port C reset) 由软件置’1’或清’0’ 0：无作用； 1：复位IO端口C。,config
+RCC_APB2RSTR,IOPBRST,3,,IO端口B复位 (IO port B reset) 由软件置’1’或清’0’ 0：无作用； 1：复位IO端口B。,config
+RCC_APB2RSTR,IOPARST,2,,IO端口A复位 (IO port A reset) 由软件置’1’或清’0’ 0：无作用； 1：复位IO端口A。,config
+RCC_APB2RSTR,,1,,保留，始终读为0。,flag
+RCC_APB2RSTR,AFIORST,0,,辅助功能IO复位 (Alternate function I/O reset) 由软件置’1’或清’0’ 0：无作用； 1：复位辅助功能。,config
+RCC_APB1RSTR,,31:30,,保留，始终读为0。,flag
+RCC_APB1RSTR,DACRST,29,,DAC接口复位 (DAC interface reset) 由软件置’1’或清’0’ 0：无作用； 1：复位DAC接口。,config
+RCC_APB1RSTR,PWRRST,28,,电源接口复位 (Power interface reset) 由软件置’1’或清’0’ 0：无作用； 1：复位电源接口。,config
+RCC_APB1RSTR,BKPRST,27,,备份接口复位 (Backup interface reset) 由软件置’1’或清’0’ 0：无作用； 1：复位备份接口。,config
+RCC_APB1RSTR,,26,,保留，始终读为0。,flag
+RCC_APB1RSTR,CANRST,25,,CAN复位 (CAN reset) 由软件置’1’或清’0’ 0：无作用； 1：复位CAN。,config
+RCC_APB1RSTR,,24,,保留，始终读为0。,flag
+RCC_APB1RSTR,USBRST,23,,USB复位 (USB reset) 由软件置’1’或清’0’ 0：无作用； 1：复位USB。,config
+RCC_APB1RSTR,I2C2RST,22,,I2C 2复位 (I2C 2 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位I2C 2。,config
+RCC_APB1RSTR,I2C1RST,21,,I2C 1复位 (I2C 1 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位I2C 1。,config
+RCC_APB1RSTR,UART5RST,20,,UART5复位 (UART 5 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位UART5。,config
+RCC_APB1RSTR,UART4RST,19,,UART4复位 (UART 4 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位UART4。,config
+RCC_APB1RSTR,USART3RST,18,,USART3复位 (USART 3 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位USART3。,config
+RCC_APB1RSTR,USART2RST,17,,USART2复位 (USART 2 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位USART2。,config
+RCC_APB1RSTR,,16,,保留，始终读为0。,flag
+RCC_APB1RSTR,SPI3RST SPI3 复位 (SPI 3 reset) 由软件置’1’或清’0’ 0,15,,无作用； 1：复位SPI3。,config
+RCC_APB1RSTR,SPI2RST,14,,SPI2复位 (SPI 2 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位SPI2。,config
+RCC_APB1RSTR,,13:12,,保留，始终读为0。,flag
+RCC_APB1RSTR,WWDGRST,11,,窗口看门狗复位 (Window watchdog reset) 由软件置’1’或清’0’ 0：无作用； 1：复位窗口看门狗。,config
+RCC_APB1RSTR,,10:6,,保留，始终读为0。,flag
+RCC_APB1RSTR,TIM7RST,5,,定时器7复位 (Timer 7 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位TIM7定时器。,config
+RCC_APB1RSTR,TIM6RST,4,,定时器6复位 (Timer 6 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位TIM6定时器。,config
+RCC_APB1RSTR,TIM5RST,3,,定时器5复位 (Timer 5 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位TIM5定时器。,config
+RCC_APB1RSTR,TIM4RST,2,,定时器4复位 (Timer 4 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位TIM4定时器。,config
+RCC_APB1RSTR,TIM3RST,1,,定时器3复位 (Timer 3 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位TIM3定时器。,config
+RCC_APB1RSTR,TIM2RST,0,,定时器2复位 (Timer 2 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位TIM2定时器。,config
+RCC_AHBENR,,31:11,,保留，始终读为0。,flag
+RCC_AHBENR,SDIOEN,10,,SDIO时钟使能 (SDIO clock enable) 由软件置’1’或清’0’。 0：SDIO时钟关闭； 1：SDIO时钟开启。,config
+RCC_AHBENR,,9,,保留，始终读为0。,flag
+RCC_AHBENR,FSMCEN,8,,FSMC时钟使能 (FSMC clock enable) 由软件置’1’或清’0’。 0：FSMC时钟关闭； 1：FSMC时钟开启。,config
+RCC_AHBENR,,7,,保留，始终读为0。,flag
+RCC_AHBENR,CRCEN,6,,CRC时钟使能 (CRC clock enable) 由软件置’1’或清’0’。 0：CRC时钟关闭； 1：CRC时钟开启。,config
+RCC_AHBENR,,5,,保留，始终读为0。,flag
+RCC_AHBENR,FLITFEN,4,,闪存接口电路时钟使能 (FLITF clock enable) 由软件置’1’或清’0’来开启或关闭睡眠模式时闪存接口电路时钟。 0：睡眠模式时闪存接口电路时钟关闭； 1：睡眠模式时闪存接口电路时钟开启。,config
+RCC_AHBENR,,3,,保留，始终读为0。,flag
+RCC_AHBENR,SRAMEN,2,,SRAM时钟使能 (SRAM interface clock enable) 由软件置’1’或清’0’来开启或关闭睡眠模式时SRAM时钟。 0：睡眠模式时SRAM时钟关闭； 1：睡眠模式时SRAM时钟开启。,config
+RCC_AHBENR,DMA2EN,1,,DMA2时钟使能 (DMA2 clock enable) 由软件置’1’或清’0’。 0：DMA2时钟关闭； 1：DMA2时钟开启。,config
+RCC_AHBENR,DMA1EN,0,,DMA1时钟使能 (DMA1 clock enable) 由软件置’1’或清’0’。 0：DMA1时钟关闭； 1：DMA1时钟开启。,config
+RCC_APB2ENR,,31:16,,保留，始终读为0。,flag
+RCC_APB2ENR,ADC3EN,15,,ADC3接口时钟使能 (ADC 3 interface clock enable) 由软件置’1’或清’0’ 0：ADC3接口时钟关闭； 1：ADC3接口时钟开启。,config
+RCC_APB2ENR,USART1EN,14,,USART1时钟使能 (USART1 clock enable) 由软件置’1’或清’0’ 0：USART1时钟关闭； 1：USART1时钟开启。,config
+RCC_APB2ENR,TIM8EN,13,,TIM8定时器时钟使能 (TIM8 Timer clock enable) 由软件置’1’或清’0’ 0：TIM8定时器时钟关闭； 1：TIM8定时器时钟开启。,config
+RCC_APB2ENR,SPI1EN,12,,SPI1时钟使能 (SPI 1 clock enable) 由软件置’1’或清’0’ 0：SPI1时钟关闭； 1：SPI1时钟开启。,config
+RCC_APB2ENR,TIM1EN,11,,TIM1定时器时钟使能 (TIM1 Timer clock enable) 由软件置’1’或清’0’ 0：TIM1定时器时钟关闭； 1：TIM1定时器时钟开启。,config
+RCC_APB2ENR,ADC2EN,10,,ADC2接口时钟使能 (ADC 2 interface clock enable) 由软件置’1’或清’0’ 0：ADC2接口时钟关闭； 1：ADC2接口时钟开启。,config
+RCC_APB2ENR,ADC1EN,9,,ADC1接口时钟使能 (ADC 1 interface clock enable) 由软件置’1’或清’0’ 0：ADC1接口时钟关闭； 1：ADC1接口时钟开启。,config
+RCC_APB2ENR,IOPGEN,8,,IO端口G时钟使能 (I/O port G clock enable) 由软件置’1’或清’0’ 0：IO端口G时钟关闭； 1：IO端口G时钟开启。,config
+RCC_APB2ENR,IOPFEN,7,,IO端口F时钟使能 (I/O port F clock enable) 由软件置’1’或清’0’ 0：IO端口F时钟关闭； 1：IO端口F时钟开启。,config
+RCC_APB2ENR,IOPEEN,6,,IO端口E时钟使能 (I/O port E clock enable) 由软件置’1’或清’0’ 0：IO端口E时钟关闭； 1：IO端口E时钟开启。,config
+RCC_APB2ENR,IOPDEN,5,,IO端口D时钟使能 (I/O port D clock enable) 由软件置’1’或清’0’ 0：IO端口D时钟关闭； 1：IO端口D时钟开启。,config
+RCC_APB2ENR,IOPCEN,4,,IO端口C时钟使能 (I/O port C clock enable) 由软件置’1’或清’0’ 0：IO端口C时钟关闭； 1：IO端口C时钟开启。,config
+RCC_APB2ENR,IOPBEN,3,,IO端口B时钟使能 (I/O port B clock enable) 由软件置’1’或清’0’ 0：IO端口B时钟关闭； 1：IO端口B时钟开启。,config
+RCC_APB2ENR,IOPAEN,2,,IO端口A时钟使能 (I/O port A clock enable) 由软件置’1’或清’0’ 0：IO端口A时钟关闭； 1：IO端口A时钟开启。,config
+RCC_APB2ENR,,1,,保留，始终读为0。,flag
+RCC_APB2ENR,AFIOEN,0,,辅助功能IO时钟使能 (Alternate function I/O clock enable) 由软件置’1’或清’0’ 0：辅助功能IO时钟关闭； 1：辅助功能IO时钟开启。,config
+RCC_APB1ENR,,31:30,,保留，始终读为0。,flag
+RCC_APB1ENR,DACEN,29,,DAC接口时钟使能 (DAC interface clock enable) 由软件置’1’或清’0’ 0：DAC接口时钟关闭； 1：DAC接口时钟开启。,config
+RCC_APB1ENR,PWREN,28,,电源接口时钟使能 (Power interface clock enable) 由软件置’1’或清’0’ 0：电源接口时钟关闭； 1：电源接口时钟开启。,config
+RCC_APB1ENR,BKPEN,27,,备份接口时钟使能 (Backup interface clock enable) 由软件置’1’或清’0’ 0：备份接口时钟关闭； 1：备份接口时钟开启。,config
+RCC_APB1ENR,,26,,保留，始终读为0。,flag
+RCC_APB1ENR,CANEN,25,,CAN时钟使能 (CAN clock enable) 由软件置’1’或清’0’ 0：CAN时钟关闭； 1：CAN时钟开启。,config
+RCC_APB1ENR,,24,,保留，始终读为0。,flag
+RCC_APB1ENR,USBEN,23,,USB时钟使能 (USB clock enable) 由软件置’1’或清’0’ 0：USB时钟关闭； 1：USB时钟开启。,config
+RCC_APB1ENR,I2C2EN,22,,I2C 2时钟使能 (I2C 2 clock enable) 由软件置’1’或清’0’ 0：I2C 2时钟关闭； 1：I2C 2时钟开启。,config
+RCC_APB1ENR,I2C1EN,21,,I2C 1时钟使能 (I2C 1 clock enable) 由软件置’1’或清’0’ 0：I2C 1时钟关闭； 1：I2C 1时钟开启。,config
+RCC_APB1ENR,UART5EN,20,,UART5时钟使能 (UART 5 clock enable) 由软件置’1’或清’0’ 0：UART5时钟关闭； 1：UART5时钟开启。,config
+RCC_APB1ENR,UART4EN,19,,UART4时钟使能 (UART 4 clock enable) 由软件置’1’或清’0’ 0：UART4时钟关闭； 1：UART4时钟开启。,config
+RCC_APB1ENR,USART3EN,18,,USART3时钟使能 (USART 3 clock enable) 由软件置’1’或清’0’ 0：USART3时钟关闭； 1：USART3时钟开启。,config
+RCC_APB1ENR,USART2EN,17,,USART2时钟使能 (USART 2 clock enable) 由软件置’1’或清’0’ 0：USART2时钟关闭； 1：USART2时钟开启。,config
+RCC_APB1ENR,,16,,保留，始终读为0。,flag
+RCC_APB1ENR,SPI3EN,15,,SPI 3时钟使能 (SPI 3 clock enable) 由软件置’1’或清’0’ 0：SPI 3时钟关闭； 1：SPI 3时钟开启。,config
+RCC_APB1ENR,SPI2EN,14,,SPI 2时钟使能 (SPI 2 clock enable) 由软件置’1’或清’0’ 0：SPI 2时钟关闭； 1：SPI 2时钟开启。,config
+RCC_APB1ENR,,13:12,,保留，始终读为0。,flag
+RCC_APB1ENR,WWDGEN,11,,窗口看门狗时钟使能 (Window watchdog clock enable) 由软件置’1’或清’0’ 0：窗口看门狗时钟关闭； 1：窗口看门狗时钟开启。,config
+RCC_APB1ENR,,10:6,,保留，始终读为0。,flag
+RCC_APB1ENR,TIM7EN,5,,定时器7时钟使能 (Timer 7 clock enable) 由软件置’1’或清’0’ 0：定时器7时钟关闭； 1：定时器7时钟开启。,config
+RCC_APB1ENR,TIM6EN,4,,定时器6时钟使能 (Timer 6 clock enable) 由软件置’1’或清’0’ 0：定时器6时钟关闭； 1：定时器6时钟开启。,config
+RCC_APB1ENR,TIM5EN,3,,定时器5时钟使能 (Timer 5 clock enable) 由软件置’1’或清’0’ 0：定时器5时钟关闭； 1：定时器5时钟开启。,config
+RCC_APB1ENR,TIM4EN,2,,定时器4时钟使能 (Timer 4 clock enable) 由软件置’1’或清’0’ 0：定时器4时钟关闭； 1：定时器4时钟开启。,config
+RCC_APB1ENR,TIM3EN,1,,定时器3时钟使能 (Timer 3 clock enable) 由软件置’1’或清’0’ 0：定时器3时钟关闭； 1：定时器3时钟开启。,config
+RCC_APB1ENR,TIM2EN,0,,定时器2时钟使能 (Timer 2 clock enable) 由软件置’1’或清’0’ 0：定时器2时钟关闭； 1：定时器2时钟开启。,config
+RCC_BDCR,,31:17,,保留，始终读为0。,flag
+RCC_BDCR,BDRST,16,,备份域软件复位 (Backup domain software reset) 由软件置’1’或清’0’ 0：复位未激活； 1：复位整个备份域。,config
+RCC_BDCR,RTCEN,15,,RTC时钟使能 (RTC clock enable) 由软件置’1’或清’0’ 0：RTC时钟关闭； 1：RTC时钟开启。,config
+RCC_BDCR,,14:10,,保留，始终读为0。,flag
+RCC_BDCR,RTCSEL[1:0],9:8,00=无时钟；;01=LSE振荡器作为RTC时钟；;10=LSI振荡器作为RTC时钟；;11=HSE振荡器在128分频后作为RTC时钟。,RTC时钟源选择 (RTC clock source selection) 由软件设置来选择RTC时钟源。一旦RTC时钟源被选定，直到下次后备域被复位，它不能在被 改变。可通过设置BDRST位来清除。 00：无时钟； 01：LSE振荡器作为RTC时钟； 10：LSI振荡器作为RTC时钟； 11：HSE振荡器在128分频后作为RTC时钟。,config
+RCC_BDCR,,7:3,,保留，始终读为0。,flag
+RCC_BDCR,LSEBYP,2,,外部低速时钟振荡器旁路 (External low-speed oscillator bypass) 在调试模式下由软件置’1’或清’0’来旁路LSE。只有在外部32kHz振荡器关闭时，才能写入该位 0：LSE时钟未被旁路； 1：LSE时钟被旁路。,config
+RCC_BDCR,LSERDY,1,,外部低速LSE就绪 (External low-speed oscillator ready) 由硬件置’1’或清’0’来指示是否外部32kHz振荡器就绪。在LSEON被清零后，该位需要6个外部 低速振荡器的周期才被清零。 0：外部32kHz振荡器未就绪； 1：外部32kHz振荡器就绪。,config
+RCC_BDCR,LSEON,0,,外部低速振荡器使能 (External low-speed oscillator enable) 由软件置’1’或清’0’ 0：外部32kHz振荡器关闭； 1：外部32kHz振荡器开启。,config
+RCC_CSR,LPWRRSTF,31,,低功耗复位标志 (Low-power reset flag) 在低功耗管理复位发生时由硬件置’1’；由软件通过写RMVF位清除。 0：无低功耗管理复位发生; 1：发生低功耗管理复位. 关于低功耗管理复位的详细信息，请参考6.1.1节的”低功耗管理复位”。,config
+RCC_CSR,WWDGRSTF,30,,窗口看门狗复位标志 (Window watchdog reset flag) 在窗口看门狗复位发生时由硬件置’1’；由软件通过写RMVF位清除。 0：无窗口看门狗复位发生； 1：发生窗口看门狗复位。,config
+RCC_CSR,IWDGRSTF,29,,独立看门狗复位标志 (Independent watchdog reset flag) 在独立看门狗复位发生在V 区域时由硬件置’1’；由软件通过写RMVF位清除。 DD 0：无独立看门狗复位发生； 1：发生独立看门狗复位。,config
+RCC_CSR,SFTRSTF,28,,软件复位标志 (Software reset flag) 在软件复位发生时由硬件置’1’；由软件通过写RMVF位清除。 0：无软件复位发生； 1：发生软件复位。,config
+RCC_CSR,PORRSTF,27,,上电/掉电复位标志 (POR/PDR reset flag) 在上电/掉电复位发生时由硬件置’1’；由软件通过写RMVF位清除。 0：无上电/掉电复位发生； 1：发生上电/掉电复位。,config
+RCC_CSR,PINRSTF,26,,NRST引脚复位标志 (PIN reset flag) 在NRST引脚复位发生时由硬件置’1’；由软件通过写RMVF位清除。 0：无NRST引脚复位发生； 1：发生NRST引脚复位。,config
+RCC_CSR,,25,,保留，读操作返回0,config
+RCC_CSR,RMVF,24,,清除复位标志 (Remove reset flag) 由软件置’1’来清除复位标志。 0：无作用； 1：清除复位标志。,config
+RCC_CSR,,23:2,,保留，读操作返回0,config
+RCC_CSR,LSIRDY,1,,内部低速振荡器就绪 (Internal low-speed oscillator ready) 由硬件置’1或清’0’来指示内部40kHz RC振荡器是否就绪。在LSION清零后，3个内部40kHz RC 振荡器的周期后LSIRDY被清零。 0：内部40kHz RC振荡器时钟未就绪； 1：内部40kHz RC振荡器时钟就绪。,config
+RCC_CSR,LSION,0,,内部低速振荡器使能 (Internal low-speed oscillator enable) 由软件置’1或清’0’。 0：内部40kHz RC振荡器关闭； 1：内部40kHz RC振荡器开启。,config

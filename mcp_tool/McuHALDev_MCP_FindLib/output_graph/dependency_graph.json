@@ -1,0 +1,757 @@
+{
+  "nodes": [
+    {
+      "id": "ch1",
+      "no": "1",
+      "title": "文中的缩写",
+      "pages": "24-24"
+    },
+    {
+      "id": "ch2",
+      "no": "2",
+      "title": "存储器和总线构架",
+      "pages": "25-33"
+    },
+    {
+      "id": "ch3",
+      "no": "3",
+      "title": "CRC计算单元(CRC)",
+      "pages": "34-36"
+    },
+    {
+      "id": "ch4",
+      "no": "4",
+      "title": "电源控制(PWR)",
+      "pages": "37-53"
+    },
+    {
+      "id": "ch6",
+      "no": "6",
+      "title": "小容量、中容量和大容量产品的复位和时钟控制(RCC)",
+      "pages": "54-77"
+    },
+    {
+      "id": "ch7",
+      "no": "7",
+      "title": "互联型产品的复位和时钟控制(RCC)",
+      "pages": "78-104"
+    },
+    {
+      "id": "ch8",
+      "no": "8",
+      "title": "通用和复用功能I/O(GPIO和AFIO)",
+      "pages": "105-129"
+    },
+    {
+      "id": "ch9",
+      "no": "9",
+      "title": "中断和事件",
+      "pages": "130-141"
+    },
+    {
+      "id": "ch10",
+      "no": "10",
+      "title": "DMA控制器(DMA)",
+      "pages": "142-154"
+    },
+    {
+      "id": "ch11",
+      "no": "11",
+      "title": "模拟/数字转换(ADC)",
+      "pages": "155-181"
+    },
+    {
+      "id": "ch12",
+      "no": "12",
+      "title": "数字/模拟转换(DAC)",
+      "pages": "182-198"
+    },
+    {
+      "id": "ch13",
+      "no": "13",
+      "title": "高级控制定时器(TIM1和TIM8)",
+      "pages": "199-252"
+    },
+    {
+      "id": "ch14",
+      "no": "14",
+      "title": "通用定时器(TIMx)",
+      "pages": "253-297"
+    },
+    {
+      "id": "ch15",
+      "no": "15",
+      "title": "基本定时器(TIM6和TIM7)",
+      "pages": "298-307"
+    },
+    {
+      "id": "ch16",
+      "no": "16",
+      "title": "实时时钟(RTC)",
+      "pages": "308-315"
+    },
+    {
+      "id": "ch17",
+      "no": "17",
+      "title": "独立看门狗(IWDG)",
+      "pages": "316-319"
+    },
+    {
+      "id": "ch18",
+      "no": "18",
+      "title": "窗口看门狗(WWDG)",
+      "pages": "320-323"
+    },
+    {
+      "id": "ch19",
+      "no": "19",
+      "title": "灵活的静态存储器控制器(FSMC)",
+      "pages": "324-362"
+    },
+    {
+      "id": "ch20",
+      "no": "20",
+      "title": "SDIO接口(SDIO)",
+      "pages": "363-402"
+    },
+    {
+      "id": "ch21",
+      "no": "21",
+      "title": "USB全速设备接口(USB)",
+      "pages": "403-422"
+    },
+    {
+      "id": "ch22",
+      "no": "22",
+      "title": "控制器局域网(bxCAN)",
+      "pages": "423-456"
+    },
+    {
+      "id": "ch23",
+      "no": "23",
+      "title": "串行外设接口(SPI)",
+      "pages": "457-492"
+    },
+    {
+      "id": "ch24",
+      "no": "24",
+      "title": "I2C接口",
+      "pages": "493-515"
+    },
+    {
+      "id": "ch25",
+      "no": "25",
+      "title": "通用同步异步收发器(USART)",
+      "pages": "516-548"
+    },
+    {
+      "id": "ch26",
+      "no": "26",
+      "title": "USB OTG全速(OTG_FS)",
+      "pages": "549-651"
+    },
+    {
+      "id": "ch27",
+      "no": "27",
+      "title": "以太网(ETH)：具有DMA控制器的介质访问控制(MAC)",
+      "pages": "652-731"
+    },
+    {
+      "id": "ch28",
+      "no": "28",
+      "title": "器件电子签名",
+      "pages": "732-733"
+    },
+    {
+      "id": "ch29",
+      "no": "29",
+      "title": "调试支持(DBG)",
+      "pages": "734-754"
+    }
+  ],
+  "edges": [
+    {
+      "target": "4 电源控制(PWR)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[.4.3节 \n0x4000 6C00 - 0x4000 6FFF \n后备寄存器(BKP) \n参见5.4.5节 \n0x4000 6800 -]",
+      "source": "ch2"
+    },
+    {
+      "target": "7 互联型产品的复位和时钟控制(RCC)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[有除SRAM和\nFLITF以外的外设都被关闭，在使用一个外设之前，必须设置寄存器RCC_AHBENR来打开该外\n设的时钟。 \n注意： 当对A]",
+      "source": "ch2"
+    },
+    {
+      "target": "7 互联型产品的复位和时钟控制(RCC)",
+      "type": "clock_enable",
+      "confidence": "heuristic",
+      "evidence": "必须设置寄存器RCC_AHBENR来打开该外",
+      "source": "ch2"
+    },
+    {
+      "target": "7 互联型产品的复位和时钟控制(RCC)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[前，也可以利用预分频器来降低外设的时钟。 \n详见第6.3.2节：时钟配置寄存器(RCC_CFGR)。 \n4.3.2 \n外部时钟的控制 \n在运]",
+      "source": "ch4"
+    },
+    {
+      "target": "9 中断和事件",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[择电压调节器的模式 \n注：为了进入停止模式，所有的外部中断的请求位(挂起寄存器(EXTI_PR))和RTC的闹钟标志\n都必须被清除，否则停止]",
+      "source": "ch4"
+    },
+    {
+      "target": "12 数字/模拟转换(DAC)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[闭，那么这些外设仍然消耗电流。通\n过设置寄存器ADC_CR2的ADON位和寄存器DAC_CR的ENx位为0可关闭这2个外设。 \n退出停止模式]",
+      "source": "ch4"
+    },
+    {
+      "target": "7 互联型产品的复位和时钟控制(RCC)",
+      "type": "clock_enable",
+      "confidence": "heuristic",
+      "evidence": "使能寄存器 (RCC_AHBENR) 、APB2 外设时钟使能寄存器",
+      "source": "ch4"
+    },
+    {
+      "target": "ch1",
+      "type": "reference",
+      "confidence": "auto_ref",
+      "evidence": "第1章",
+      "source": "ch6"
+    },
+    {
+      "target": "4 电源控制(PWR)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[CEN位处于备份域。因\n此，这些位在复位后处于写保护状态，只有在电源控制寄存器(PWR_CR)中的DBP位置’1’后才\n能对这些位进行改动。]",
+      "source": "ch6"
+    },
+    {
+      "target": "7 互联型产品的复位和时钟控制(RCC)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[件配置可参考图9，进一步信息\n可参考数据手册的电气特性部分。 \n在时钟控制寄存器RCC_CR中的HSERDY位用来指示高速外部振荡器是否稳定]",
+      "source": "ch6"
+    },
+    {
+      "target": "8 通用和复用功能I/O(GPIO和AFIO)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[I校准步骤如下： \n1. 打开TIM5，设置通道4为输入捕获模式； \n2. 设置AFIO_MAPR的TIM5_CH4_IREMAP位为’1’]",
+      "source": "ch6"
+    },
+    {
+      "target": "ch4",
+      "type": "prerequisite",
+      "confidence": "heuristic",
+      "evidence": "必须设置电源控制寄存器(见4.4.1节)的DPB位(取消后备区域的写保护)为’1’",
+      "source": "ch6"
+    },
+    {
+      "target": "7 互联型产品的复位和时钟控制(RCC)",
+      "type": "clock_enable",
+      "confidence": "heuristic",
+      "evidence": "使能寄存器 (RCC_AHBENR)",
+      "source": "ch6"
+    },
+    {
+      "target": "4 电源控制(PWR)",
+      "type": "reset",
+      "confidence": "heuristic",
+      "evidence": "复位后处于写保护状态，只有在电源控制寄存器(PWR_CR)中的DBP位置’1’后才",
+      "source": "ch6"
+    },
+    {
+      "target": "ch1",
+      "type": "reference",
+      "confidence": "auto_ref",
+      "evidence": "第1章",
+      "source": "ch7"
+    },
+    {
+      "target": "4 电源控制(PWR)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[状态不确\n定。 \n─ \n必须设置电源控制寄存器(见4.4.1节：电源控制寄存器(PWR_CR))的DPB位(取消后备区\n域的写保护)为’1’]",
+      "source": "ch7"
+    },
+    {
+      "target": "8 通用和复用功能I/O(GPIO和AFIO)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[I校准步骤如下： \n1. 打开TIM5，设置通道4为输入捕获模式； \n2. 设置AFIO_MAPR的TIM5_CH4_IREMAP位为’1’]",
+      "source": "ch7"
+    },
+    {
+      "target": "4 电源控制(PWR)",
+      "type": "prerequisite",
+      "confidence": "heuristic",
+      "evidence": "必须设置电源控制寄存器(见4.4.1节：电源控制寄存器(PWR_CR))的DPB位(取消后备区",
+      "source": "ch7"
+    },
+    {
+      "target": "4 电源控制(PWR)",
+      "type": "reset",
+      "confidence": "heuristic",
+      "evidence": "复位后处于写保护状态，只有在电源控制寄存器(PWR_CR)中的DBP位置’1’后才",
+      "source": "ch7"
+    },
+    {
+      "target": "ch1",
+      "type": "reference",
+      "confidence": "auto_ref",
+      "evidence": "第1章",
+      "source": "ch8"
+    },
+    {
+      "target": "7 互联型产品的复位和时钟控制(RCC)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[前，应当首先打开AFIO\n的时钟。参考第6.3.7节APB2外设时钟使能寄存器(RCC_APB2ENR)。 \n必须以字(32位)的方式操作这]",
+      "source": "ch8"
+    },
+    {
+      "target": "26 USB OTG全速(OTG_FS)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[TG_FS_VBUS(2) \nOTG \n浮空输入 \n如果软件选择了强置主机模式(OTG_FS_GUSBCFG寄存\n器的FHMOD位)，则不需]",
+      "source": "ch8"
+    },
+    {
+      "target": "7 互联型产品的复位和时钟控制(RCC)",
+      "type": "clock_enable",
+      "confidence": "heuristic",
+      "evidence": "使能寄存器(RCC_APB2ENR)",
+      "source": "ch8"
+    },
+    {
+      "target": "keyword:RCC",
+      "type": "clock_enable",
+      "confidence": "template",
+      "evidence": "种子模板:GPIO→RCC",
+      "source": "ch8"
+    },
+    {
+      "target": "keyword:EXTI",
+      "type": "interrupt",
+      "confidence": "template",
+      "evidence": "种子模板:GPIO→EXTI",
+      "source": "ch8"
+    },
+    {
+      "target": "keyword:AFIO",
+      "type": "remap",
+      "confidence": "template",
+      "evidence": "种子模板:GPIO→AFIO",
+      "source": "ch8"
+    },
+    {
+      "target": "ch1",
+      "type": "reference",
+      "confidence": "auto_ref",
+      "evidence": "第1章",
+      "source": "ch10"
+    },
+    {
+      "target": "keyword:RCC",
+      "type": "clock_enable",
+      "confidence": "template",
+      "evidence": "种子模板:DMA→RCC",
+      "source": "ch10"
+    },
+    {
+      "target": "keyword:RCC",
+      "type": "clock_enable",
+      "confidence": "template",
+      "evidence": "种子模板:ADC→RCC",
+      "source": "ch11"
+    },
+    {
+      "target": "keyword:DMA",
+      "type": "dma",
+      "confidence": "template",
+      "evidence": "种子模板:ADC→DMA",
+      "source": "ch11"
+    },
+    {
+      "target": "keyword:GPIO",
+      "type": "remap",
+      "confidence": "template",
+      "evidence": "种子模板:ADC→GPIO",
+      "source": "ch11"
+    },
+    {
+      "target": "ch1",
+      "type": "reference",
+      "confidence": "auto_ref",
+      "evidence": "第1章",
+      "source": "ch13"
+    },
+    {
+      "target": "4 电源控制(PWR)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[器中的BKE位可以使能刹车\n功能，刹车输入信号的极性可以通过配置同一个寄存器中的BKP位选择。BKE和BKP可以同时\n被修改。当写入BKE和]",
+      "source": "ch13"
+    },
+    {
+      "target": "14 通用定时器(TIMx)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[71 \n一般模式下的控制电路，内部时钟分频因子为1 \n \n外部时钟源模式1 \n当TIMx_SMCR寄存器的SMS=111时，此模式被选中。计]",
+      "source": "ch13"
+    },
+    {
+      "target": "15 基本定时器(TIM6和TIM7)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[存器的CC1E=1，允许捕获计数器的值到捕获寄存器中。 \n● 如果需要，通过设置TIMx_DIER寄存器中的CC1IE位允许相关中断请求，通]",
+      "source": "ch13"
+    },
+    {
+      "target": "15 基本定时器(TIM6和TIM7)",
+      "type": "prerequisite",
+      "confidence": "heuristic",
+      "evidence": "必须通过设置TIMx_EGR寄存器中的UG位来初始化所有的寄存器",
+      "source": "ch13"
+    },
+    {
+      "target": "14 通用定时器(TIMx)",
+      "type": "prerequisite",
+      "confidence": "heuristic",
+      "evidence": "必须处于关闭：TIMx_SMCR寄存器中的ETPS[1:0]=00",
+      "source": "ch13"
+    },
+    {
+      "target": "14 通用定时器(TIMx)",
+      "type": "clock_enable",
+      "confidence": "heuristic",
+      "evidence": "必须禁止外部时钟模式2：TIMx_SMCR寄存器中的ECE=0",
+      "source": "ch13"
+    },
+    {
+      "target": "15 基本定时器(TIM6和TIM7)",
+      "type": "clock_enable",
+      "confidence": "heuristic",
+      "evidence": "使能位(TIMx_DIER寄存器中的CCxDE位，TIMx_CR2寄存器中的CCDS位",
+      "source": "ch13"
+    },
+    {
+      "target": "14 通用定时器(TIMx)",
+      "type": "reset",
+      "confidence": "heuristic",
+      "evidence": "复位模式：置TIMx_SMCR中的SMS=100",
+      "source": "ch13"
+    },
+    {
+      "target": "15 基本定时器(TIM6和TIM7)",
+      "type": "reset",
+      "confidence": "heuristic",
+      "evidence": "复位 – TIMx_EGR寄存器的UG位被用于作为触发输出(TRGO)",
+      "source": "ch13"
+    },
+    {
+      "target": "keyword:RCC",
+      "type": "clock_enable",
+      "confidence": "template",
+      "evidence": "种子模板:TIM→RCC",
+      "source": "ch13"
+    },
+    {
+      "target": "keyword:NVIC",
+      "type": "interrupt",
+      "confidence": "template",
+      "evidence": "种子模板:TIM→NVIC",
+      "source": "ch13"
+    },
+    {
+      "target": "keyword:DMA",
+      "type": "dma",
+      "confidence": "template",
+      "evidence": "种子模板:TIM→DMA",
+      "source": "ch13"
+    },
+    {
+      "target": "keyword:GPIO",
+      "type": "remap",
+      "confidence": "template",
+      "evidence": "种子模板:TIM→GPIO",
+      "source": "ch13"
+    },
+    {
+      "target": "15 基本定时器(TIM6和TIM7)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[存器的CC1E=1，允许捕获计数器的值到捕获寄存器中。 \n● 如果需要，通过设置TIMx_DIER寄存器中的CC1IE位允许相关中断请求，通]",
+      "source": "ch14"
+    },
+    {
+      "target": "13 高级控制定时器(TIM1和TIM8)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[输入捕获3事件(IC3)传输的计数器值。 \n14.4.16 捕获/比较寄存器4(TIMx_CCR4) \n偏移地址：0x40 \n复位值：0x0]",
+      "source": "ch14"
+    },
+    {
+      "target": "15 基本定时器(TIM6和TIM7)",
+      "type": "prerequisite",
+      "confidence": "heuristic",
+      "evidence": "必须通过设置TIMx_EGR寄存器中的UG位来初始化所有的寄存器",
+      "source": "ch14"
+    },
+    {
+      "target": "15 基本定时器(TIM6和TIM7)",
+      "type": "clock_enable",
+      "confidence": "heuristic",
+      "evidence": "使能位(TIMx_DIER寄存器中的CCxDE位，TIMx_CR2寄存器中的CCDS位",
+      "source": "ch14"
+    },
+    {
+      "target": "15 基本定时器(TIM6和TIM7)",
+      "type": "reset",
+      "confidence": "heuristic",
+      "evidence": "复位 – TIMx_EGR寄存器的UG位被用于作为触发输出(TRGO)",
+      "source": "ch14"
+    },
+    {
+      "target": "keyword:RCC",
+      "type": "clock_enable",
+      "confidence": "template",
+      "evidence": "种子模板:TIM→RCC",
+      "source": "ch14"
+    },
+    {
+      "target": "keyword:NVIC",
+      "type": "interrupt",
+      "confidence": "template",
+      "evidence": "种子模板:TIM→NVIC",
+      "source": "ch14"
+    },
+    {
+      "target": "keyword:DMA",
+      "type": "dma",
+      "confidence": "template",
+      "evidence": "种子模板:TIM→DMA",
+      "source": "ch14"
+    },
+    {
+      "target": "keyword:GPIO",
+      "type": "remap",
+      "confidence": "template",
+      "evidence": "种子模板:TIM→GPIO",
+      "source": "ch14"
+    },
+    {
+      "target": "14 通用定时器(TIMx)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[号是通过触发输入控制时，在TRGO输出上会有一些延迟，除非选择了主/从模\n式(见TIMx_SMCR寄存器的MSM位)。 \n010：更新 –]",
+      "source": "ch15"
+    },
+    {
+      "target": "keyword:RCC",
+      "type": "clock_enable",
+      "confidence": "template",
+      "evidence": "种子模板:TIM→RCC",
+      "source": "ch15"
+    },
+    {
+      "target": "keyword:NVIC",
+      "type": "interrupt",
+      "confidence": "template",
+      "evidence": "种子模板:TIM→NVIC",
+      "source": "ch15"
+    },
+    {
+      "target": "keyword:DMA",
+      "type": "dma",
+      "confidence": "template",
+      "evidence": "种子模板:TIM→DMA",
+      "source": "ch15"
+    },
+    {
+      "target": "keyword:GPIO",
+      "type": "remap",
+      "confidence": "template",
+      "evidence": "种子模板:TIM→GPIO",
+      "source": "ch15"
+    },
+    {
+      "target": "4 电源控制(PWR)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[PB1ENR的PWREN和BKPEN位，使能电源和后备接口时钟 \n● 设置寄存器PWR_CR的DBP位，使能对后备寄存器和RTC的访问。]",
+      "source": "ch16"
+    },
+    {
+      "target": "7 互联型产品的复位和时钟控制(RCC)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[的意外写操\n作。执行以下操作将使能对后备寄存器和RTC的访问： \n● 设置寄存器RCC_APB1ENR的PWREN和BKPEN位，使能电源和]",
+      "source": "ch16"
+    },
+    {
+      "target": "4 电源控制(PWR)",
+      "type": "reset",
+      "confidence": "heuristic",
+      "evidence": "复位后，对后备寄存器和RTC的访问被禁止，这是为了防止对后备区域(BKP)的意外写操",
+      "source": "ch16"
+    },
+    {
+      "target": "ch6",
+      "type": "reset",
+      "confidence": "heuristic",
+      "evidence": "复位(详见6.1.3节)",
+      "source": "ch16"
+    },
+    {
+      "target": "7 互联型产品的复位和时钟控制(RCC)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[K，或PLL3 VCO(2xPLL3CLK)时钟从而得到最精确的时钟，可以通过\nRCC_CFGR2寄存器的I2S2SRC和I2S3SRC位选]",
+      "source": "ch23"
+    },
+    {
+      "target": "10 DMA控制器(DMA)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[M32F10xxx参考手册 \n在发送模式下，当DMA已经传输了所有要发送的数据(DMA_ISR寄存器的TCIF标志变为’1’)后，\n可以通过]",
+      "source": "ch23"
+    },
+    {
+      "target": "keyword:RCC",
+      "type": "clock_enable",
+      "confidence": "template",
+      "evidence": "种子模板:SPI→RCC",
+      "source": "ch23"
+    },
+    {
+      "target": "keyword:GPIO",
+      "type": "remap",
+      "confidence": "template",
+      "evidence": "种子模板:SPI→GPIO",
+      "source": "ch23"
+    },
+    {
+      "target": "keyword:DMA",
+      "type": "dma",
+      "confidence": "template",
+      "evidence": "种子模板:SPI→DMA",
+      "source": "ch23"
+    },
+    {
+      "target": "10 DMA控制器(DMA)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[x寄存器中设置所需的传输字节数。在每个TxE事件后，此值将被递减。 \n4. 利用DMA_CCRx寄存器中的PL[0:1]位配置通道优先级。]",
+      "source": "ch24"
+    },
+    {
+      "target": "keyword:RCC",
+      "type": "clock_enable",
+      "confidence": "template",
+      "evidence": "种子模板:I2C→RCC",
+      "source": "ch24"
+    },
+    {
+      "target": "keyword:GPIO",
+      "type": "remap",
+      "confidence": "template",
+      "evidence": "种子模板:I2C→GPIO",
+      "source": "ch24"
+    },
+    {
+      "target": "keyword:DMA",
+      "type": "dma",
+      "confidence": "template",
+      "evidence": "种子模板:I2C→DMA",
+      "source": "ch24"
+    },
+    {
+      "target": "10 DMA控制器(DMA)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[产生一中断。 \n在发送模式下，当DMA传输完所有要发送的数据时，DMA控制器设置DMA_ISR寄存器的TCIF\n标志；监视USART_SR寄]",
+      "source": "ch25"
+    },
+    {
+      "target": "keyword:RCC",
+      "type": "clock_enable",
+      "confidence": "template",
+      "evidence": "种子模板:USART→RCC",
+      "source": "ch25"
+    },
+    {
+      "target": "keyword:GPIO",
+      "type": "remap",
+      "confidence": "template",
+      "evidence": "种子模板:USART→GPIO",
+      "source": "ch25"
+    },
+    {
+      "target": "keyword:NVIC",
+      "type": "interrupt",
+      "confidence": "template",
+      "evidence": "种子模板:USART→NVIC",
+      "source": "ch25"
+    },
+    {
+      "target": "keyword:DMA",
+      "type": "dma",
+      "confidence": "template",
+      "evidence": "种子模板:USART→DMA",
+      "source": "ch25"
+    },
+    {
+      "target": "8 通用和复用功能I/O(GPIO和AFIO)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[支持\n默认的独立于介质的接口(MII)和精简的独立于介质的接口(RMII)，通过AFIO_MAPR寄存器的选\n择位，可以选择使用哪个接口。]",
+      "source": "ch27"
+    },
+    {
+      "target": "keyword:RCC",
+      "type": "clock_enable",
+      "confidence": "template",
+      "evidence": "种子模板:DMA→RCC",
+      "source": "ch27"
+    },
+    {
+      "target": "ch7",
+      "type": "reference",
+      "confidence": "auto_ref",
+      "evidence": "第7章",
+      "source": "ch29"
+    },
+    {
+      "target": "ch3",
+      "type": "reference",
+      "confidence": "auto_ref",
+      "evidence": "第3章",
+      "source": "ch29"
+    },
+    {
+      "target": "8 通用和复用功能I/O(GPIO和AFIO)",
+      "type": "register_ref",
+      "confidence": "auto_ref",
+      "evidence": "上下文[禁止 \n释放 \n其他 \n禁止 \n \n注意： 当APB桥的写缓冲区满了的时侯，在写AFIO_MAPR寄存器时需要多用一个APB周期。这是因为]",
+      "source": "ch29"
+    }
+  ],
+  "stats": {
+    "nodes": 28,
+    "edges": 82,
+    "by_confidence": {
+      "auto_ref": 33,
+      "heuristic": 19,
+      "template": 30
+    }
+  }
+}

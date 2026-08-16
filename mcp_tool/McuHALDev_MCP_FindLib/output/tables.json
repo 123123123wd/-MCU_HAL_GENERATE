@@ -1,0 +1,988 @@
+{
+  "chapter": "8",
+  "title": "通用和复用功能I/O(GPIO和AFIO)",
+  "registers": [
+    {
+      "register": "GPIOx_CRL",
+      "section": "8.2.1",
+      "title": "端口配置低",
+      "offset": "0x000",
+      "reset": "0x4444 4444",
+      "fields": [
+        {
+          "bits": [
+            "31:30",
+            "27:26",
+            "23:22",
+            "19:18",
+            "15:14",
+            "11:10",
+            "7:6",
+            "3:2"
+          ],
+          "name": "CNFy[1:0]",
+          "description": "端口x配置位(y = 0…7) (Port x configuration bits) 软件通过这些位配置相应的I/O端口，请参考表17端口位配置表。 在输入模式(MODE[1:0]=00)： 00：模拟输入模式 01：浮空输入模式(复位后的状态) 10：上拉/下拉输入模式 11：保留 在输出模式(MODE[1:0]>00)： 00：通用推挽输出模式 01：通用开漏输出模式 10：复用功能推挽输出模式 11：复用功能开漏输出模式",
+          "enum": [
+            {
+              "value": "00",
+              "meaning": "模拟输入模式"
+            },
+            {
+              "value": "01",
+              "meaning": "浮空输入模式(复位后的状态)"
+            },
+            {
+              "value": "10",
+              "meaning": "上拉/下拉输入模式"
+            },
+            {
+              "value": "11",
+              "meaning": "保留"
+            },
+            {
+              "value": "00",
+              "meaning": "通用推挽输出模式"
+            },
+            {
+              "value": "01",
+              "meaning": "通用开漏输出模式"
+            },
+            {
+              "value": "10",
+              "meaning": "复用功能推挽输出模式"
+            },
+            {
+              "value": "11",
+              "meaning": "复用功能开漏输出模式"
+            }
+          ]
+        },
+        {
+          "bits": [
+            "29:28",
+            "25:24",
+            "21:20",
+            "17:16",
+            "13:12",
+            "9:8",
+            "5:4",
+            "1:0"
+          ],
+          "name": "MODEy[1:0]",
+          "description": "端口x的模式位(y = 0…7) (Port x mode bits) 软件通过这些位配置相应的I/O端口，请参考表17端口位配置表。 00：输入模式(复位后的状态) 01：输出模式，最大速度10MHz 10：输出模式，最大速度2MHz 11：输出模式，最大速度50MHz",
+          "enum": [
+            {
+              "value": "00",
+              "meaning": "输入模式(复位后的状态)"
+            },
+            {
+              "value": "01",
+              "meaning": "输出模式，最大速度10MHz"
+            },
+            {
+              "value": "10",
+              "meaning": "输出模式，最大速度2MHz"
+            },
+            {
+              "value": "11",
+              "meaning": "输出模式，最大速度50MHz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "register": "GPIOx_CRH",
+      "section": "8.2.2",
+      "title": "端口配置高",
+      "offset": "0x004",
+      "reset": "0x4444 4444",
+      "fields": [
+        {
+          "bits": [
+            "31:30",
+            "27:26",
+            "23:22",
+            "19:18",
+            "15:14",
+            "11:10",
+            "7:6",
+            "3:2"
+          ],
+          "name": "CNFy[1:0]",
+          "description": "端口x配置位(y = 8…15) (Port x configuration bits) 软件通过这些位配置相应的I/O端口，请参考表17端口位配置表。 在输入模式(MODE[1:0]=00)： 00：模拟输入模式 01：浮空输入模式(复位后的状态) 10：上拉/下拉输入模式 11：保留 在输出模式(MODE[1:0]>00)： 00：通用推挽输出模式 01：通用开漏输出模式 10：复用功能推挽输出模式 11：复用功能开漏输出模式",
+          "enum": [
+            {
+              "value": "00",
+              "meaning": "模拟输入模式"
+            },
+            {
+              "value": "01",
+              "meaning": "浮空输入模式(复位后的状态)"
+            },
+            {
+              "value": "10",
+              "meaning": "上拉/下拉输入模式"
+            },
+            {
+              "value": "11",
+              "meaning": "保留"
+            },
+            {
+              "value": "00",
+              "meaning": "通用推挽输出模式"
+            },
+            {
+              "value": "01",
+              "meaning": "通用开漏输出模式"
+            },
+            {
+              "value": "10",
+              "meaning": "复用功能推挽输出模式"
+            },
+            {
+              "value": "11",
+              "meaning": "复用功能开漏输出模式"
+            }
+          ]
+        },
+        {
+          "bits": [
+            "9:28",
+            "25:24",
+            "21:20",
+            "17:16",
+            "13:12",
+            "9:8",
+            "5:4",
+            "1:0"
+          ],
+          "name": "MODEy[1:0]",
+          "description": "端口x的模式位(y = 8…15) (Port x mode bits) 软件通过这些位配置相应的I/O端口，请参考表17端口位配置表。 00：输入模式(复位后的状态) 01：输出模式，最大速度10MHz 10：输出模式，最大速度2MHz 11：输出模式，最大速度50MHz",
+          "enum": [
+            {
+              "value": "00",
+              "meaning": "输入模式(复位后的状态)"
+            },
+            {
+              "value": "01",
+              "meaning": "输出模式，最大速度10MHz"
+            },
+            {
+              "value": "10",
+              "meaning": "输出模式，最大速度2MHz"
+            },
+            {
+              "value": "11",
+              "meaning": "输出模式，最大速度50MHz"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "register": "GPIOx_IDR",
+      "section": "8.2.3",
+      "title": "端口输入数据",
+      "offset": "0x008",
+      "reset": "0x0000",
+      "fields": [
+        {
+          "bits": [
+            "31:16"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "15:0"
+          ],
+          "name": "IDRy[15:0]",
+          "description": "端口输入数据(y = 0…15) (Port input data) 这些位为只读并只能以字(16位)的形式读出。读出的值为对应I/O口的状态。",
+          "enum": []
+        }
+      ]
+    },
+    {
+      "register": "GPIOx_ODR",
+      "section": "8.2.4",
+      "title": "端口输出数据",
+      "offset": "0x00C",
+      "reset": "0x0000 0000",
+      "fields": [
+        {
+          "bits": [
+            "31:16"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "15:0"
+          ],
+          "name": "ODRy[15:0]",
+          "description": "端口输出数据(y = 0…15) (Port output data) 这些位可读可写并只能以字(16位)的形式操作。 注：对GPIOx BSRR(x = A…E)，可以分别地对各个ODR位进行独立的设置/清除。 _",
+          "enum": []
+        }
+      ]
+    },
+    {
+      "register": "GPIOx_BSRR",
+      "section": "8.2.5",
+      "title": "端口位设置/清除",
+      "offset": "0x010",
+      "reset": "0x0000 0000",
+      "fields": [
+        {
+          "bits": [
+            "31:16"
+          ],
+          "name": "BRy",
+          "description": "清除端口x的位y (y = 0…15) (Port x Reset bit y) 这些位只能写入并只能以字(16位)的形式操作。 0：对对应的ODRy位不产生影响 1：清除对应的ODRy位为0 注：如果同时设置了BSy和BRy的对应位，BSy位起作用。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "15:0"
+          ],
+          "name": "BSy",
+          "description": "设置端口x的位y (y = 0…15) (Port x Set bit y) 这些位只能写入并只能以字(16位)的形式操作。 0：对对应的ODRy位不产生影响 1：设置对应的ODRy位为1",
+          "enum": []
+        }
+      ]
+    },
+    {
+      "register": "GPIOx_BRR",
+      "section": "8.2.6",
+      "title": "端口位清除",
+      "offset": "0x014",
+      "reset": "0x0000 0000",
+      "fields": [
+        {
+          "bits": [
+            "31:16"
+          ],
+          "name": "",
+          "description": "保留。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "15:0"
+          ],
+          "name": "BRy",
+          "description": "清除端口x的位y (y = 0…15) (Port x Reset bit y) 这些位只能写入并只能以字(16位)的形式操作。 0：对对应的ODRy位不产生影响 1：清除对应的ODRy位为0",
+          "enum": []
+        }
+      ]
+    },
+    {
+      "register": "GPIOx_LCKR",
+      "section": "8.2.7",
+      "title": "端口配置锁定",
+      "offset": "0x018",
+      "reset": "0x0000 0000",
+      "fields": [
+        {
+          "bits": [
+            "31:17"
+          ],
+          "name": "",
+          "description": "保留。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "16"
+          ],
+          "name": "LCKK",
+          "description": "锁键 (Lock key) 该位可随时读出，它只可通过锁键写入序列修改。 0：端口配置锁键位激活 1：端口配置锁键位被激活，下次系统复位前GPIOx LCKR寄存器被锁住。 _ 锁键的写入序列： 写1 -> 写0 -> 写1 -> 读0 -> 读1 最后一个读可省略，但可以用来确认锁键已被激活。 注：在操作锁键的写入序列时，不能改变LCK[15:0]的值。 操作锁键写入序列中的任何错误将不能激活锁键。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "15:0"
+          ],
+          "name": "LCKy",
+          "description": "端口x的锁位y (y = 0…15) (Port x Lock bit y) 这些位可读可写但只能在LCKK位为0时写入。 0：不锁定端口的配置 1：锁定端口的配置",
+          "enum": []
+        }
+      ]
+    },
+    {
+      "register": "AFIO_EVCR",
+      "section": "8.4.1",
+      "title": "事件控制",
+      "offset": "0x000",
+      "reset": "0x0000 0000",
+      "fields": [
+        {
+          "bits": [
+            "31:8"
+          ],
+          "name": "",
+          "description": "保留。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "7"
+          ],
+          "name": "EVOE",
+          "description": "允许事件输出 (Event output enable) 该位可由软件读写。当设置该位后，Cortex的EVENTOUT将连接到由PORT[2:0]和PIN[3:0]选定 的I/O口。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "6:4"
+          ],
+          "name": "PORT[2:0]",
+          "description": "端口选择 (Port selection) 选择用于输出Cortex的EVENTOUT信号的端口： 000：选择PA 001：选择PB 010：选择PC 011：选择PD 100：选择PE",
+          "enum": []
+        },
+        {
+          "bits": [
+            "3:0"
+          ],
+          "name": "PIN[3:0]",
+          "description": "引脚选择(x=A…E) (Pin selection) 选择用于输出Cortex的EVENTOUT信号的引脚： 0000：选择Px0 0001：选择Px1 0010：选择Px2 0011：选择Px3 0100：选择Px4 0101：选择Px5 0110：选择Px6 0111：选择Px7 1000：选择Px8 1001：选择Px9 1010：选择Px10 1011：选择Px11 1100：选择Px12 1101：选择Px13 1110：选择Px14 1111：选择Px15",
+          "enum": []
+        },
+        {
+          "bits": [
+            "31:27"
+          ],
+          "name": "",
+          "description": "保留。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "26:24"
+          ],
+          "name": "SWJ CFG[2:0]",
+          "description": "串行线JTAG配置 (Serial wire JTAG configuration) _ 这些位只可由软件写(读这些位，将返回未定义的数值)，用于配置SWJ和跟踪复用功能的I/O 口。SWJ(串行线JTAG)支持JTAG或SWD访问Cortex的调试端口。系统复位后的默认状态是启 用SWJ但没有跟踪功能，这种状态下可以通过JTMS/JTCK脚上的特定信号选择JTAG或SW(串 行线)模式。 000：完全SWJ(JTAG-DP + SW-DP)：复位状态； 001：完全SWJ(JTAG-DP + SW-DP)但没有NJTRST； 010：关闭JTAG-DP，启用SW-DP； 100：关闭JTAG-DP，关闭SW-DP； 其它组合：无作用。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "23:21"
+          ],
+          "name": "",
+          "description": "保留。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "20"
+          ],
+          "name": "ADC2 ETRGREG REMAP",
+          "description": "ADC2规则转换外部触发重映射 (ADC 2 external trigger regular _ _ conversion remapping) 该位可由软件置’1’或置’0’。它控制与ADC2规则转换外部触发相连的触发输入。当该位置’0’ 时，ADC2规则转换外部触发与EXTI11相连；当该位置’1’时，ADC2规则转换外部触发与 TIM8 TRGO相连。 _",
+          "enum": []
+        },
+        {
+          "bits": [
+            "19"
+          ],
+          "name": "ADC2 ETRGINJ REMAP",
+          "description": "ADC2注入转换外部触发重映射 (ADC 2 external trigger injected _ _ conversion remapping) 该位可由软件置’1’或置’0’。它控制与ADC2注入转换外部触发相连的触发输入。当该位置’0’ 时，ADC2注入转换外部触发与EXTI15相连；当该位置’1’时，ADC2注入转换外部触发与TIM8 通道4相连。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "18"
+          ],
+          "name": "ADC1 ETRGREG REMAP",
+          "description": "ADC1规则转换外部触发重映射 (ADC 1 external trigger regular _ _ conversion remapping) 该位可由软件置’1’或置’0’。它控制与ADC2规则转换外部触发相连的触发输入。当该位置’0’ 时，ADC1规则转换外部触发与EXTI11相连；当该位置’1’时，ADC1规则转换外部触发与 TIM8 TRGO相连。 _",
+          "enum": []
+        },
+        {
+          "bits": [
+            "17"
+          ],
+          "name": "ADC1 ETRGINJ REMAP",
+          "description": "ADC1注入转换外部触发重映射 (ADC 1 External trigger injected _ _ conversion remapping) 该位可由软件置’1’或置’0’。它控制与ADC2注入转换外部触发相连的触发输入。当该位置’0’ 时，ADC2注入转换外部触发与EXTI15相连；当该位置’1’时，ADC1注入转换外部触发与TIM8 通道4相连。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "16"
+          ],
+          "name": "TIM5CH4 IREMAP",
+          "description": "TIM5通道4内部重映射 (TIM5 channel4 internal remap) _ 该位可由软件置’1’或置’0’。它控制TIM5通道4内部映像。当该位置’0’时，TIM5 CH4与PA3相 _ 连；当该位置’1’时，LSI内部振荡器与TIM5 CH4相连，目的是对LSI进行校准。 _",
+          "enum": []
+        },
+        {
+          "bits": [
+            "15"
+          ],
+          "name": "PD01 REMAP",
+          "description": "端口D0/端口D1映像到OSC IN/OSC OUT (Port D0/Port D1 mapping on _ _ _ OSC IN/OSC OUT) _ _ 该位可由软件置’1’或置’0’。它控制PD0和PD1的GPIO功能映像。当不使用主振荡器HSE时(系 统运行于内部的8MHz阻容振荡器)，PD0和PD1可以映像到OSC IN和OSC OUT引脚。此功能 _ _ 只能适用于36、48和64引脚的封装(PD0和PD1出现在100脚和144脚的封装上，不必重映像)。 0：不进行PD0和PD1的重映像； 1：PD0映像到OSC IN，PD1映像到OSC OUT。 _ _",
+          "enum": []
+        },
+        {
+          "bits": [
+            "14:13"
+          ],
+          "name": "CAN REMAP[1:0]",
+          "description": "CAN复用功能重映像 (CAN alternate function remapping) _ 这些位可由软件置’1’或置’0’，在只有单个CAN接口的产品上控制复用功能CAN RX和CAN TX _ _ 的重映像。 00：CAN RX映像到PA11，CAN TX映像到PA12； _ _ 01：未用组合； 10：CAN RX映像到PB8，CAN TX映像到PB9(不能用于36脚的封装)； _ _ 11：CAN RX映像到PD0，CAN TX映像到PD1。 _ _",
+          "enum": [
+            {
+              "value": "00",
+              "meaning": "CAN RX映像到PA11，CAN TX映像到PA12； _ _"
+            },
+            {
+              "value": "01",
+              "meaning": "未用组合；"
+            },
+            {
+              "value": "10",
+              "meaning": "CAN RX映像到PB8，CAN TX映像到PB9(不能用于36脚的封装)； _ _"
+            },
+            {
+              "value": "11",
+              "meaning": "CAN RX映像到PD0，CAN TX映像到PD1。 _ _"
+            }
+          ]
+        },
+        {
+          "bits": [
+            "12"
+          ],
+          "name": "TIM4 REMAP",
+          "description": "定时器4的重映像 (TIM4 remapping) _ 该位可由软件置’1’或置’0’，控制将TIM4的通道1-4映射到GPIO端口上。 0：没有重映像(TIM4 CH1/PB6，TIM4 CH2/PB7，TIM4 CH3/PB8，TIM4 CH4/PB9)； _ _ _ _ 1：完全映像(TIM4 CH1/PD12，TIM4 CH2/PD13，TIM4 CH3/PD14，TIM4 CH4/PD15)。 _ _ _ _ 注：重映像不影响在PE0上的TIM4 ETR。 _",
+          "enum": []
+        },
+        {
+          "bits": [
+            "11:10"
+          ],
+          "name": "TIM3 REMAP[1:0]",
+          "description": "定时器3的重映像 (TIM3 remapping) _ 这些位可由软件置’1’或置’0’，控制定时器3的通道1至4在GPIO端口的映像。 00：没有重映像(CH1/PA6，CH2/PA7，CH3/PB0，CH4/PB1)； 01：未用组合； 10：部分映像(CH1/PB4，CH2/PB5，CH3/PB0，CH4/PB1)； 11：完全映像(CH1/PC6，CH2/PC7，CH3/PC8，CH4/PC9)。 注：重映像不影响在PD2上的TIM3 ETR。 _",
+          "enum": [
+            {
+              "value": "00",
+              "meaning": "没有重映像(CH1/PA6，CH2/PA7，CH3/PB0，CH4/PB1)；"
+            },
+            {
+              "value": "01",
+              "meaning": "未用组合；"
+            },
+            {
+              "value": "10",
+              "meaning": "部分映像(CH1/PB4，CH2/PB5，CH3/PB0，CH4/PB1)；"
+            },
+            {
+              "value": "11",
+              "meaning": "完全映像(CH1/PC6，CH2/PC7，CH3/PC8，CH4/PC9)。 注：重映像不影响在PD2上的TIM3 ETR。 _"
+            }
+          ]
+        },
+        {
+          "bits": [
+            "9:8"
+          ],
+          "name": "TIM2 REMAP[1:0]",
+          "description": "定时器2的重映像 (TIM2 remapping) _ 这些位可由软件置’1’或置’0’，控制定时器2的通道1至4和外部触发(ETR)在GPIO端口的映像。 00：没有重映像(CH1/ETR/PA0，CH2/PA1，CH3/PA2，CH4/PA3)； 01：部分映像(CH1/ETR/PA15，CH2/PB3，CH3/PA2，CH4/PA3)； 10：部分映像(CH1/ETR/PA0，CH2/PA1，CH3/PB10，CH4/PB11)； 11：完全映像(CH1/ETR/PA15，CH2/PB3，CH3/PB10，CH4/PB11)。",
+          "enum": [
+            {
+              "value": "00",
+              "meaning": "没有重映像(CH1/ETR/PA0，CH2/PA1，CH3/PA2，CH4/PA3)；"
+            },
+            {
+              "value": "01",
+              "meaning": "部分映像(CH1/ETR/PA15，CH2/PB3，CH3/PA2，CH4/PA3)；"
+            },
+            {
+              "value": "10",
+              "meaning": "部分映像(CH1/ETR/PA0，CH2/PA1，CH3/PB10，CH4/PB11)；"
+            },
+            {
+              "value": "11",
+              "meaning": "完全映像(CH1/ETR/PA15，CH2/PB3，CH3/PB10，CH4/PB11)。"
+            }
+          ]
+        },
+        {
+          "bits": [
+            "7:6"
+          ],
+          "name": "TIM1 REMAP[1:0]",
+          "description": "定时器1的重映像 (TIM1 remapping) _ 这些位可由软件置’1’或置’0’，控制定时器1的通道1至4、1N至3N、外部触发(ETR)和刹车输入 (BKIN)在GPIO端口的映像。 00：没有重映像(ETR/PA12，CH1/PA8，CH2/PA9，CH3/PA10，CH4/PA11，BKIN/PB12， CH1N/PB13，CH2N/PB14，CH3N/PB15)； 01：部分映像(ETR/PA12，CH1/PA8，CH2/PA9，CH3/PA10，CH4/PA11，BKIN/PA6， CH1N/PA7，CH2N/PB0，CH3N/PB1)； 10: 未用组合； 11: 完全映像(ETR/PE7，CH1/PE9，CH2/PE11，CH3/PE13，CH4/PE14，BKIN/PE15， CH1N/PE8，CH2N/PE10，CH3N/PE12)。",
+          "enum": [
+            {
+              "value": "00",
+              "meaning": "没有重映像(ETR/PA12，CH1/PA8，CH2/PA9，CH3/PA10，CH4/PA11，BKIN/PB12， CH1N/PB13，CH2N/PB14，CH3N/PB15)；"
+            },
+            {
+              "value": "01",
+              "meaning": "部分映像(ETR/PA12，CH1/PA8，CH2/PA9，CH3/PA10，CH4/PA11，BKIN/PA6， CH1N/PA7，CH2N/PB0，CH3N/PB1)；"
+            },
+            {
+              "value": "10",
+              "meaning": "未用组合；"
+            },
+            {
+              "value": "11",
+              "meaning": "完全映像(ETR/PE7，CH1/PE9，CH2/PE11，CH3/PE13，CH4/PE14，BKIN/PE15， CH1N/PE8，CH2N/PE10，CH3N/PE12)。"
+            }
+          ]
+        },
+        {
+          "bits": [
+            "5:4"
+          ],
+          "name": "USART3 REMAP[1:0]",
+          "description": "USART3的重映像 (USART3 remapping) _ 这些位可由软件置’1’或置’0’，控制USART3的CTS、RTS、CK、TX和RX复用功能在GPIO端 口的映像。 00: 没有重映像(TX/PB10，RX/PB11，CK/PB12，CTS/PB13，RTS/PB14)； 01: 部分映像(TX/PC10，RX/PC11，CK/PC12，CTS/PB13，RTS/PB14)； 10: 未用组合； 11: 完全映像(TX/PD8，RX/PD9，CK/PD10，CTS/PD11，RTS/PD12)。",
+          "enum": [
+            {
+              "value": "00",
+              "meaning": "没有重映像(TX/PB10，RX/PB11，CK/PB12，CTS/PB13，RTS/PB14)；"
+            },
+            {
+              "value": "01",
+              "meaning": "部分映像(TX/PC10，RX/PC11，CK/PC12，CTS/PB13，RTS/PB14)；"
+            },
+            {
+              "value": "10",
+              "meaning": "未用组合；"
+            },
+            {
+              "value": "11",
+              "meaning": "完全映像(TX/PD8，RX/PD9，CK/PD10，CTS/PD11，RTS/PD12)。"
+            }
+          ]
+        },
+        {
+          "bits": [
+            "3"
+          ],
+          "name": "USART2 REMAP",
+          "description": "USART2的重映像 (USART2 remapping) _ 这些位可由软件置’1’或置’0’，控制USART2的CTS、RTS、CK、TX和RX复用功能在GPIO端 口的映像。 0: 没有重映像(CTS/PA0，RTS/PA1，TX/PA2，RX/PA3，CK/PA4)； 1: 重映像(CTS/PD3，RTS/PD4，TX/PD5，RX/PD6，CK/PD7)；",
+          "enum": []
+        },
+        {
+          "bits": [
+            "2"
+          ],
+          "name": "USART1 REMAP",
+          "description": "USART1的重映像 (USART1 remapping) _ 该位可由软件置’1’或置’0’，控制USART1的TX和RX复用功能在GPIO端口的映像。 0: 没有重映像(TX/PA9，RX/PA10)； 1: 重映像(TX/PB6，RX/PB7)。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "1"
+          ],
+          "name": "I2C1 REMAP",
+          "description": "I2C1的重映像 (I2C1 remapping) _ 该位可由软件置’1’或置’0’，控制I2C1的SCL和SDA复用功能在GPIO端口的映像。 0: 没有重映像(SCL/PB6，SDA/PB7)； 1: 重映像(SCL/PB8，SDA/PB9)。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "0"
+          ],
+          "name": "SPI1 REMAP",
+          "description": "SPI1的重映像 _ 该位可由软件置’1’或置’0’，控制SPI1的NSS、SCK、MISO和MOSI复用功能在GPIO端口的映 像。 0: 没有重映像(NSS/PA4，SCK/PA5，MISO/PA6，MOSI/PA7)； 1: 重映像(NSS/PA15，SCK/PB3，MISO/PB4，MOSI/PB5)。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "31"
+          ],
+          "name": "",
+          "description": "保留。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "30"
+          ],
+          "name": "PTP PPS REMAP",
+          "description": "以太网PTP PPS重映射 (Ethernet PTP PPS remapping) _ _ 该位可由软件置’1’或置’0’。它允许以太网MAC的PPS PTS输出到PB5引脚。 _ 0：PTP PPS不输出到PB5引脚； _ 1：PTP PPS输出到PB5引脚。 _ 注：该位只在互联型产品上有效，其它产品中为保留位。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "29"
+          ],
+          "name": "TIM2ITR1 REMAP",
+          "description": "TIM2内部触发1重映射 (TIM2 internal trigger 1 remapping) _ 该位可由软件置’1’或置’0’。它控制TIM2 ITR1的内部重映射。 _ 0：为了校准的需要，在内部连接TIM2 ITR1至以太网的PTP输出； _ 1：为了校准的需要，在内部连接TIM2 ITR1至全速USB OTG的SOF(帧开始)输出。 _ 注：该位只在互联型产品上有效，其它产品中为保留位。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "28"
+          ],
+          "name": "SPI3 REMAP",
+          "description": "SPI3重映射 (SPI3 remapping) _ 该位可由软件置’1’或置’0’。它控制SPI3的NSS、SCK、MISO、MOSI在GPIO端口的复用功 能。 0：没有重映射(NSS/PA15、SCK/PB3、MISO/PB4、MOSI/PB5)； 1：重映射(NSS/PA4、SCK/PC10、MISO/PC11、MOSI/PC12)。 注：该位只在互联型产品上有效，其它产品中为保留位。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "27"
+          ],
+          "name": "",
+          "description": "保留。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "23"
+          ],
+          "name": "MII RMII SEL",
+          "description": "MII或RMII选择 (MII or RMII selection) _ _ 该位可由软件置’1’或置’0’。它配置内部的以太网MAC使用外部的MII接口还是RMII接口的收发 器(PHY)。 0：配置以太网的MAC使用外部MII接口的收发器(PHY)； 1：配置以太网的MAC使用外部RMII接口的收发器(PHY)。 注：该位只在互联型产品上有效，其它产品中为保留位。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "22"
+          ],
+          "name": "CAN2 REMAP",
+          "description": "CAN2的重映射 (CAN2 I/O remapping) _ 该位可由软件置’1’或置’0’。它控制CAN2 TX和CAN2 RX引脚的配置。 _ _ 0：没有重映射(CAN2 RX/PB12、CAN2 TX/PB13) _ _ 1：重映射(CAN2 RX/PB5、CAN2 TX/PB6) _ _ 注：该位只在互联型产品上有效，其它产品中为保留位。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "21"
+          ],
+          "name": "ETH REMAP",
+          "description": "以太网MAC的引脚配置 (Ethernet MAC I/O remapping) _ 该位可由软件置’1’或置’0’。它控制以太网MAC至外部收发器(PHY)的连接。 0：没有重映射(RX DV-CRS DV/PA7、RXD0/PC4、RXD1/PC5、RXD2/PB0、RXD3/PB1) _ _ 1：重映射(RX DV-CRS DV/PD8、RXD0/PD9、RXD1/PD10、RXD2/PD11、RXD3/PD12)。 _ _ 注：该位只在互联型产品上有效，其它产品中为保留位。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "20:17"
+          ],
+          "name": "",
+          "description": "保留。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "14:13"
+          ],
+          "name": "CAN1 REMAP[1:0]",
+          "description": "CAN1复用功能重映像 (CAN1 alternate function remapping) _ 这些位可由软件置’1’或置’0’，它控制复用功能CAN1 RX和CAN1 TX的重映像。 _ _ 00：CAN1 RX映像到PA11，CAN1 TX映像到PA12； _ _ 01：未用组合； 10：CAN1 RX映像到PB8，CAN1 TX映像到PB9； _ _ 11：CAN1 RX映像到PD0，CAN1 TX映像到PD1。 _ _",
+          "enum": [
+            {
+              "value": "00",
+              "meaning": "CAN1 RX映像到PA11，CAN1 TX映像到PA12； _ _"
+            },
+            {
+              "value": "01",
+              "meaning": "未用组合；"
+            },
+            {
+              "value": "10",
+              "meaning": "CAN1 RX映像到PB8，CAN1 TX映像到PB9； _ _"
+            },
+            {
+              "value": "11",
+              "meaning": "CAN1 RX映像到PD0，CAN1 TX映像到PD1。 _ _"
+            }
+          ]
+        },
+        {
+          "bits": [
+            "31:16"
+          ],
+          "name": "",
+          "description": "保留。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "15:0"
+          ],
+          "name": "EXTIx[3:0]",
+          "description": "EXTIx配置(x = 0 … 3) (EXTI x configuration) 这些位可由软件读写，用于选择EXTIx外部中断的输入源。参看9.2.5节。 0000：PA[x]引脚 0100：PE[x]引脚 0001：PB[x]引脚 0101：PF[x]引脚 0010：PC[x]引脚 0110：PG[x]引脚 0011：PD[x]引脚",
+          "enum": []
+        }
+      ]
+    }
+  ],
+  "register_maps": [
+    {
+      "offset": "000h",
+      "register": "GPIOx_CRL",
+      "reset": ""
+    },
+    {
+      "offset": "004h",
+      "register": "GPIOx_CRH",
+      "reset": ""
+    },
+    {
+      "offset": "008h",
+      "register": "GPIOx_IDR",
+      "reset": ""
+    },
+    {
+      "offset": "00Ch",
+      "register": "GPIOx_ODR",
+      "reset": ""
+    },
+    {
+      "offset": "010h",
+      "register": "GPIOx_BSRR",
+      "reset": ""
+    },
+    {
+      "offset": "014h",
+      "register": "GPIOx_BRR",
+      "reset": ""
+    },
+    {
+      "offset": "018h",
+      "register": "GPIOx_LCKR",
+      "reset": ""
+    },
+    {
+      "offset": "000h",
+      "register": "AFIO_EVCR",
+      "reset": ""
+    },
+    {
+      "offset": "004h",
+      "register": "ADC2ETRGREGREMA_0",
+      "reset": ""
+    },
+    {
+      "offset": "008h",
+      "register": "AFIO_EXTICR1",
+      "reset": ""
+    },
+    {
+      "offset": "00Ch",
+      "register": "AFIO_EXTICR2",
+      "reset": ""
+    },
+    {
+      "offset": "010h",
+      "register": "AFIO_EXTICR3",
+      "reset": ""
+    },
+    {
+      "offset": "014h",
+      "register": "AFIO_EXTICR4",
+      "reset": ""
+    }
+  ],
+  "bitmap_layouts": [
+    {
+      "page": 113,
+      "layout": {
+        "bit_row": [
+          "31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "name_row": [
+          "CNF3[1:0]",
+          "MODE3[1:0]",
+          "CNF2[1:0]",
+          "MODE2[1:0]",
+          "CNF1[1:0]",
+          "MODE1[1:0]",
+          "CNF0[1:0]",
+          "MODE0[1:0]"
+        ]
+      }
+    },
+    {
+      "page": 114,
+      "layout": {
+        "bit_row": [
+          "31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "name_row": [
+          "CNF11[1:0]",
+          "MODE11[1:0]",
+          "CNF10[1:0]",
+          "MODE10[1:0]",
+          "CNF9[1:0]",
+          "MODE9[1:0]",
+          "CNF8[1:0]",
+          "MODE8[1:0]"
+        ]
+      }
+    },
+    {
+      "page": 115,
+      "layout": {}
+    },
+    {
+      "page": 116,
+      "layout": {}
+    },
+    {
+      "page": 121,
+      "layout": {
+        "bit_row": [
+          "31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16",
+          "",
+          "",
+          ""
+        ],
+        "name_row": [
+          "保留",
+          "EVOE",
+          "PORT[2:0]",
+          "PIN[3:0]"
+        ]
+      }
+    },
+    {
+      "page": 122,
+      "layout": {
+        "bit_row": [
+          "31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "name_row": [
+          "PD01 _ REMAP",
+          "CAN REMAP _ [1:0]",
+          "TIM4 _ REMAP",
+          "TIM3 REMAP _ [1:0]",
+          "",
+          "TIM2 REMAP _ [1:0]",
+          "TIM1 REMAP _ [1:0]",
+          "USART3 REMAP _ [1:0]",
+          "",
+          "USART2 REMAP _",
+          "USART1 REMAP _",
+          "I2C1 _ REMAP",
+          "SPI1 _ REMAP"
+        ]
+      }
+    },
+    {
+      "page": 124,
+      "layout": {
+        "bit_row": [
+          "31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "name_row": [
+          "PD01 _ REMAP",
+          "CAN1 REMAP _ [1:0]",
+          "",
+          "TIM4 _ REMAP",
+          "TIM3 REMAP _ [1:0]",
+          "",
+          "TIM2 REMAP _ [1:0]",
+          "TIM1 REMAP _ [1:0]",
+          "",
+          "USART3 REMAP _ [1:0]",
+          "",
+          "USART2 REMAP _",
+          "USART1 REMAP _",
+          "I2C1 _ REMAP",
+          "SPI1 _ REMAP"
+        ]
+      }
+    },
+    {
+      "page": 126,
+      "layout": {}
+    },
+    {
+      "page": 127,
+      "layout": {}
+    },
+    {
+      "page": 127,
+      "layout": {}
+    },
+    {
+      "page": 128,
+      "layout": {}
+    }
+  ],
+  "references": {
+    "tables": [
+      1,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53
+    ],
+    "chapters": [
+      1
+    ]
+  },
+  "source_pdf": "D:\\Users\\Administrator\\wxw\\mcp_dev\\sucai_pdf\\PMC1111.pdf"
+}

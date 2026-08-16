@@ -1,0 +1,1623 @@
+{
+  "chapter": "6",
+  "title": "小容量、中容量和大容量产品的复位和时钟控制(RCC)",
+  "registers": [
+    {
+      "register": "RCC_CR",
+      "section": "6.3.1",
+      "title": "时钟控制",
+      "offset": "0x000",
+      "reset": "0x000",
+      "fields": [
+        {
+          "bits": [
+            "31:26"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "25"
+          ],
+          "name": "PLLRDY",
+          "description": "PLL时钟就绪标志 (PLL clock ready flag) PLL锁定后由硬件置’1’。 0：PLL未锁定； 1：PLL锁定。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "24"
+          ],
+          "name": "PLLON",
+          "description": "PLL使能 (PLL enable) 由软件置’1’或清零。 当进入待机和停止模式时，该位由硬件清零。当PLL时钟被用作或被选择将要作为系统时钟 时，该位不能被清零。 0：PLL关闭； 1：PLL使能。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "23:20"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "19"
+          ],
+          "name": "CSSON",
+          "description": "时钟安全系统使能 (Clock security system enable) 由软件置’1’或清零以使能时钟监测器。 0：时钟监测器关闭； 1：如果外部4-16MHz振荡器就绪，时钟监测器开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "18"
+          ],
+          "name": "HSEBYP",
+          "description": "外部高速时钟旁路 (External high-speed clock bypass) 在调试模式下由软件置’1’或清零来旁路外部晶体振荡器。只有在外部4-16MHz振荡器关闭的情 况下，才能写入该位。 0：外部4-16MHz振荡器没有旁路； 1：外部4-16MHz外部晶体振荡器被旁路。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "17"
+          ],
+          "name": "HSERDY",
+          "description": "外部高速时钟就绪标志 (External high-speed clock ready flag) 由硬件置’1’来指示外部4-16MHz振荡器已经稳定。在HSEON位清零后，该位需要6个外部4- 25MHz振荡器周期清零。 0：外部4-16MHz振荡器没有就绪； 1：外部4-16MHz振荡器就绪。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "16"
+          ],
+          "name": "HSEON",
+          "description": "外部高速时钟使能 (External high-speed clock enable) 由软件置’1’或清零。 当进入待机和停止模式时，该位由硬件清零，关闭4-16MHz外部振荡器。当外部4-16MHz振荡 器被用作或被选择将要作为系统时钟时，该位不能被清零。 0：HSE振荡器关闭； 1：HSE振荡器开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "15:8"
+          ],
+          "name": "HSICAL[7:0]",
+          "description": "内部高速时钟校准 (Internal high-speed clock calibration) 在系统启动时，这些位被自动初始化",
+          "enum": []
+        },
+        {
+          "bits": [
+            "7:3"
+          ],
+          "name": "HSITRIM[4:0]",
+          "description": "内部高速时钟调整 (Internal high-speed clock trimming) 由软件写入来调整内部高速时钟，它们被叠加在HSICAL[5:0]数值上。 这些位在HSICAL[7:0]的基础上，让用户可以输入一个调整数值，根据电压和温度的变化调整 内部HSI RC振荡器的频率。 默认数值为16，可以把HSI调整到8MHz±1%；每步HSICAL的变化调整约40kHz。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "2"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "1"
+          ],
+          "name": "HSIRDY",
+          "description": "内部高速时钟就绪标志 (Internal high-speed clock ready flag) 由硬件置’1’来指示内部8MHz振荡器已经稳定。在HSION位清零后，该位需要6个内部8MHz振 荡器周期清零。 0：内部8MHz振荡器没有就绪； 1：内部8MHz振荡器就绪。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "0"
+          ],
+          "name": "HSION",
+          "description": "内部高速时钟使能 (Internal high-speed clock enable) 由软件置’1’或清零。 当从待机和停止模式返回或用作系统时钟的外部4-16MHz振荡器发生故障时，该位由硬件置’1’ 来启动内部8MHz的RC振荡器。当内部8MHz振荡器被直接或间接地用作或被选择将要作为系 统时钟时，该位不能被清零。 0：内部8MHz振荡器关闭； 1：内部8MHz振荡器开启。",
+          "enum": []
+        }
+      ]
+    },
+    {
+      "register": "RCC_CFGR",
+      "section": "6.3.2",
+      "title": "时钟配置",
+      "offset": "0x004",
+      "reset": "0x0000 0000",
+      "fields": [
+        {
+          "bits": [
+            "31:27"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "26:24"
+          ],
+          "name": "MCO",
+          "description": "微控制器时钟输出 (Microcontroller clock output) 由软件置’1’或清零。 0xx：没有时钟输出； 100：系统时钟(SYSCLK)输出； 101：内部RC振荡器时钟(HSI)输出； 110：外部振荡器时钟(HSE)输出； 111：PLL时钟2分频后输出。 注意：- 该时钟输出在启动和切换MCO时钟源时可能会被截断。 - 在系统时钟作为输出至MCO引脚时，请保证输出时钟频率不超过50MHz (I/O口最高频率)。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "22"
+          ],
+          "name": "USBPRE",
+          "description": "USB预分频 (USB prescaler) 由软件置’1’或清’0’来产生48MHz的USB时钟。在RCC APB1ENR寄存器中使能USB时钟之 _ 前，必须保证该位已经有效。如果USB时钟被使能，该位不能被清零。 0：PLL时钟1.5倍分频作为USB时钟 1：PLL时钟直接作为USB时钟",
+          "enum": []
+        },
+        {
+          "bits": [
+            "21:18"
+          ],
+          "name": "PLLMUL",
+          "description": "PLL倍频系数 (PLL multiplication factor) 由软件设置来确定PLL倍频系数。只有在PLL关闭的情况下才可被写入。 注意：PLL的输出频率不能超过72MHz 0000：PLL 2倍频输出 1000：PLL 10倍频输出 0001：PLL 3倍频输出 1001：PLL 11倍频输出 0010：PLL 4倍频输出 1010：PLL 12倍频输出 0011：PLL 5倍频输出 1011：PLL 13倍频输出 0100：PLL 6倍频输出 1100：PLL 14倍频输出 0101：PLL 7倍频输出 1101：PLL 15倍频输出 0110：PLL 8倍频输出 1110：PLL 16倍频输出 0111：PLL 9倍频输出 1111：PLL 16倍频输出",
+          "enum": []
+        },
+        {
+          "bits": [
+            "17"
+          ],
+          "name": "PLLXTPRE",
+          "description": "HSE分频器作为PLL输入 (HSE divider for PLL entry) 由软件置’1’或清’0’来分频HSE后作为PLL输入时钟。只能在关闭PLL时才能写入此位。 0：HSE不分频 1：HSE 2分频",
+          "enum": []
+        },
+        {
+          "bits": [
+            "16"
+          ],
+          "name": "PLLSRC",
+          "description": "PLL输入时钟源 (PLL entry clock source) 由软件置’1’或清’0’来选择PLL输入时钟源。只能在关闭PLL时才能写入此位。 0：HSI振荡器时钟经2分频后作为PLL输入时钟 1：HSE时钟作为PLL输入时钟。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "15:14"
+          ],
+          "name": "ADCPRE[1:0]",
+          "description": "ADC预分频 (ADC prescaler) 由软件置’1’或清’0’来确定ADC时钟频率 00：PCLK2 2分频后作为ADC时钟 01：PCLK2 4分频后作为ADC时钟 10：PCLK2 6分频后作为ADC时钟 11：PCLK2 8分频后作为ADC时钟",
+          "enum": [
+            {
+              "value": "00",
+              "meaning": "PCLK2 2分频后作为ADC时钟"
+            },
+            {
+              "value": "01",
+              "meaning": "PCLK2 4分频后作为ADC时钟"
+            },
+            {
+              "value": "10",
+              "meaning": "PCLK2 6分频后作为ADC时钟"
+            },
+            {
+              "value": "11",
+              "meaning": "PCLK2 8分频后作为ADC时钟"
+            }
+          ]
+        },
+        {
+          "bits": [
+            "13:11"
+          ],
+          "name": "PPRE2[2:0]",
+          "description": "高速APB预分频(APB2) (APB high-speed prescaler (APB2)) 由软件置’1’或清’0’来控制高速APB2时钟(PCLK2)的预分频系数。 0xx：HCLK不分频 100：HCLK 2分频 101：HCLK 4分频 110：HCLK 8分频 111：HCLK 16分频",
+          "enum": []
+        },
+        {
+          "bits": [
+            "10:8"
+          ],
+          "name": "PPRE1[2:0]",
+          "description": "低速APB预分频(APB1) (APB low-speed prescaler (APB1)) 由软件置’1’或清’0’来控制低速APB1时钟(PCLK1)的预分频系数。 警告：软件必须保证APB1时钟频率不超过36MHz。 0xx：HCLK不分频 100：HCLK 2分频 101：HCLK 4分频 110：HCLK 8分频 111：HCLK 16分频",
+          "enum": []
+        },
+        {
+          "bits": [
+            "7:4"
+          ],
+          "name": "HPRE[3:0]",
+          "description": "AHB预分频 (AHB Prescaler) 由软件置’1’或清’0’来控制AHB时钟的预分频系数。 0xxx：SYSCLK不分频 1000：SYSCLK 2分频 1100：SYSCLK 64分频 1001：SYSCLK 4分频 1101：SYSCLK 128分频 1010：SYSCLK 8分频 1110：SYSCLK 256分频 1011：SYSCLK 16分频 1111：SYSCLK 512分频 注意：当AHB时钟的预分频系数大于1时，必须开启预取缓冲器。详见闪存读取(第2.3.3节)。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "3:2"
+          ],
+          "name": "SWS[1:0]",
+          "description": "系统时钟切换状态 (System clock switch status) 由硬件置’1’或清’0’来指示哪一个时钟源被作为系统时钟。 00：HSI作为系统时钟； 01：HSE作为系统时钟； 10：PLL输出作为系统时钟； 11：不可用。",
+          "enum": [
+            {
+              "value": "00",
+              "meaning": "HSI作为系统时钟；"
+            },
+            {
+              "value": "01",
+              "meaning": "HSE作为系统时钟；"
+            },
+            {
+              "value": "10",
+              "meaning": "PLL输出作为系统时钟；"
+            },
+            {
+              "value": "11",
+              "meaning": "不可用。"
+            }
+          ]
+        },
+        {
+          "bits": [
+            "1:0"
+          ],
+          "name": "SW[1:0]",
+          "description": "系统时钟切换 (System clock switch) 由软件置’1’或清’0’来选择系统时钟源。 在从停止或待机模式中返回时或直接或间接作为系统时钟的HSE出现故障时，由硬件强制选择 HSI作为系统时钟(如果时钟安全系统已经启动) 00：HSI作为系统时钟； 01：HSE作为系统时钟； 10：PLL输出作为系统时钟； 11：不可用。",
+          "enum": [
+            {
+              "value": "00",
+              "meaning": "HSI作为系统时钟；"
+            },
+            {
+              "value": "01",
+              "meaning": "HSE作为系统时钟；"
+            },
+            {
+              "value": "10",
+              "meaning": "PLL输出作为系统时钟；"
+            },
+            {
+              "value": "11",
+              "meaning": "不可用。"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "register": "RCC_CIR",
+      "section": "6.3.3",
+      "title": "时钟中断",
+      "offset": "0x008",
+      "reset": "0x0000 0000",
+      "fields": [
+        {
+          "bits": [
+            "31:24"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "23"
+          ],
+          "name": "CSSC",
+          "description": "清除时钟安全系统中断 (Clock security system interrupt clear) 由软件置’1’来清除CSSF安全系统中断标志位CSSF。 0：无作用； 1：清除CSSF安全系统中断标志位。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "22:21"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "20"
+          ],
+          "name": "PLLRDYC",
+          "description": "清除PLL就绪中断 (PLL ready interrupt clear) 由软件置’1’来清除PLL就绪中断标志位PLLRDYF。 0：无作用； 1：清除PLL就绪中断标志位PLLRDYF。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "19"
+          ],
+          "name": "HSERDYC",
+          "description": "清除HSE就绪中断 (HSE ready interrupt clear) 由软件置’1’来清除HSE就绪中断标志位HSERDYF。 0：无作用； 1：清除HSE就绪中断标志位HSERDYF。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "18"
+          ],
+          "name": "HSIRDYC",
+          "description": "清除HSI就绪中断 (HSI ready interrupt clear) 由软件置’1’来清除HSI就绪中断标志位HSIRDYF。 0：无作用； 1：清除HSI就绪中断标志位HSIRDYF。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "17"
+          ],
+          "name": "LSERDYC",
+          "description": "清除LSE就绪中断 (LSE ready interrupt clear) 由软件置’1’来清除LSE就绪中断标志位LSERDYF。 0：无作用； 1：清除LSE就绪中断标志位LSERDYF。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "16"
+          ],
+          "name": "LSIRDYC",
+          "description": "清除LSI就绪中断 (LSI ready interrupt clear) 由软件置’1’来清除LSI就绪中断标志位LSIRDYF。 0：无作用； 1：清除LSI就绪中断标志位LSIRDYF。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "15:13"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "12"
+          ],
+          "name": "PLLRDYIE",
+          "description": "PLL就绪中断使能 (PLL ready interrupt enable) 由软件置’1’或清’0’来使能或关闭PLL就绪中断。 0：PLL就绪中断关闭； 1：PLL就绪中断使能。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "11"
+          ],
+          "name": "HSERDYIE",
+          "description": "HSE就绪中断使能 (HSE ready interrupt enable) 由软件置’1’或清’0’来使能或关闭外部4-16MHz振荡器就绪中断。 0：HSE就绪中断关闭； 1：HSE就绪中断使能。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "10"
+          ],
+          "name": "HSIRDYIE",
+          "description": "HSI就绪中断使能 (HSI ready interrupt enable) 由软件置’1’或清’0’来使能或关闭内部8MHz RC振荡器就绪中断。 0：HSI就绪中断关闭； 1：HSI就绪中断使能。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "9"
+          ],
+          "name": "LSERDYIE",
+          "description": "LSE就绪中断使能 (LSE ready interrupt enable) 由软件置’1’或清’0’来使能或关闭外部32kHz RC振荡器就绪中断。 0：LSE就绪中断关闭； 1：LSE就绪中断使能。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "8"
+          ],
+          "name": "LSIRDYIE",
+          "description": "LSI就绪中断使能 (LSI ready interrupt enable) 由软件置’1’或清’0’来使能或关闭内部40kHz RC振荡器就绪中断。 0：LSI就绪中断关闭； 1：LSI就绪中断使能。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "7"
+          ],
+          "name": "CSSF",
+          "description": "时钟安全系统中断标志 (Clock security system interrupt flag) 在外部4-16MHz振荡器时钟出现故障时，由硬件置’1’。 由软件通过置’1’ CSSC位来清除。 0：无HSE时钟失效产生的安全系统中断； 1：HSE时钟失效导致了时钟安全系统中断。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "6:5"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "4"
+          ],
+          "name": "PLLRDYF",
+          "description": "PLL就绪中断标志 (PLL ready interrupt flag) 在PLL就绪且PLLRDYIE位被置’1’时，由硬件置’1’。 由软件通过置’1’ PLLRDYC位来清除。 0：无PLL上锁产生的时钟就绪中断； 1：PLL上锁导致时钟就绪中断。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "3"
+          ],
+          "name": "HSERDYF",
+          "description": "HSE就绪中断标志 (HSE ready interrupt flag) 在外部低速时钟就绪且HSERDYIE位被置’1’时，由硬件置’1’。 由软件通过置’1’ HSERDYC位来清除。 0：无外部4-16MHz振荡器产生的时钟就绪中断； 1：外部4-16MHz振荡器导致时钟就绪中断。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "2"
+          ],
+          "name": "HSIRDYF",
+          "description": "HSI就绪中断标志 (HSI ready interrupt flag) 在内部高速时钟就绪且HSIRDYIE位被置’1’时，由硬件置’1’。 由软件通过置’1’ HSIRDYC位来清除。 0：无内部8MHz RC振荡器产生的时钟就绪中断； 1：内部8MHz RC振荡器导致时钟就绪中断。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "1"
+          ],
+          "name": "LSERDYF",
+          "description": "LSE就绪中断标志 (LSE ready interrupt flag) 在外部低速时钟就绪且LSERDYIE位被置’1’时，由硬件置’1’。 由软件通过置’1’ LSERDYC位来清除。 0：无外部32kHz振荡器产生的时钟就绪中断； 1：外部32kHz振荡器导致时钟就绪中断。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "0"
+          ],
+          "name": "LSIRDYF",
+          "description": "LSI就绪中断标志 (LSI ready interrupt flag) 在内部低速时钟就绪且LSIRDYIE位被置’1’时，由硬件置’1’。 由软件通过置’1’ LSIRDYC位来清除。 0：无内部40kHz RC振荡器产生的时钟就绪中断； 1：内部40kHz RC振荡器导致时钟就绪中断。",
+          "enum": []
+        }
+      ]
+    },
+    {
+      "register": "RCC_APB2RSTR",
+      "section": "6.3.4",
+      "title": "APB2 外设复位",
+      "offset": "0x00C",
+      "reset": "0x0000 0000",
+      "fields": [
+        {
+          "bits": [
+            "31:16"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "15"
+          ],
+          "name": "ADC3RST",
+          "description": "ADC3接口复位 (ADC3 interface reset) 由软件置’1’或清’0’ 0：无作用； 1：复位ADC3接口。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "14"
+          ],
+          "name": "USART1RST",
+          "description": "USART1复位 (USART1 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位USART1。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "13"
+          ],
+          "name": "TIM8RST",
+          "description": "TIM8定时器复位 (TIM8 timer reset) 由软件置’1’或清’0’ 0：无作用； 1：复位TIM8定时器。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "12"
+          ],
+          "name": "SPI1RST",
+          "description": "SPI1复位 (SPI 1 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位SPI1。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "11"
+          ],
+          "name": "TIM1RST",
+          "description": "TIM1定时器复位 (TIM1 timer reset) 由软件置’1’或清’0’ 0：无作用； 1：复位TIM1定时器。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "10"
+          ],
+          "name": "ADC2RST",
+          "description": "ADC2接口复位 (ADC 2 interface reset) 由软件置’1’或清’0’ 0：无作用； 1：复位ADC2接口。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "9"
+          ],
+          "name": "ADC1RST",
+          "description": "ADC1接口复位 (ADC 1 interface reset) 由软件置’1’或清’0’ 0：无作用； 1：复位ADC1接口。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "8"
+          ],
+          "name": "IOPGRST",
+          "description": "IO端口G复位 (IO port G reset) 由软件置’1’或清’0’ 0：无作用； 1：复位IO端口G。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "7"
+          ],
+          "name": "IOPFRST",
+          "description": "IO端口F复位 (IO port F reset) 由软件置’1’或清’0’ 0：无作用； 1：复位IO端口F。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "6"
+          ],
+          "name": "IOPERST",
+          "description": "IO端口E复位 (IO port E reset) 由软件置’1’或清’0’ 0：无作用； 1：复位IO端口E。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "5"
+          ],
+          "name": "IOPDRST",
+          "description": "IO端口D复位 (IO port D reset) 由软件置’1’或清’0’ 0：无作用； 1：复位IO端口D。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "4"
+          ],
+          "name": "IOPCRST",
+          "description": "IO端口C复位 (IO port C reset) 由软件置’1’或清’0’ 0：无作用； 1：复位IO端口C。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "3"
+          ],
+          "name": "IOPBRST",
+          "description": "IO端口B复位 (IO port B reset) 由软件置’1’或清’0’ 0：无作用； 1：复位IO端口B。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "2"
+          ],
+          "name": "IOPARST",
+          "description": "IO端口A复位 (IO port A reset) 由软件置’1’或清’0’ 0：无作用； 1：复位IO端口A。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "1"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "0"
+          ],
+          "name": "AFIORST",
+          "description": "辅助功能IO复位 (Alternate function I/O reset) 由软件置’1’或清’0’ 0：无作用； 1：复位辅助功能。",
+          "enum": []
+        }
+      ]
+    },
+    {
+      "register": "RCC_APB1RSTR",
+      "section": "6.3.5",
+      "title": "APB1 外设复位",
+      "offset": "0x010",
+      "reset": "0x0000 0000",
+      "fields": [
+        {
+          "bits": [
+            "31:30"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "29"
+          ],
+          "name": "DACRST",
+          "description": "DAC接口复位 (DAC interface reset) 由软件置’1’或清’0’ 0：无作用； 1：复位DAC接口。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "28"
+          ],
+          "name": "PWRRST",
+          "description": "电源接口复位 (Power interface reset) 由软件置’1’或清’0’ 0：无作用； 1：复位电源接口。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "27"
+          ],
+          "name": "BKPRST",
+          "description": "备份接口复位 (Backup interface reset) 由软件置’1’或清’0’ 0：无作用； 1：复位备份接口。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "26"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "25"
+          ],
+          "name": "CANRST",
+          "description": "CAN复位 (CAN reset) 由软件置’1’或清’0’ 0：无作用； 1：复位CAN。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "24"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "23"
+          ],
+          "name": "USBRST",
+          "description": "USB复位 (USB reset) 由软件置’1’或清’0’ 0：无作用； 1：复位USB。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "22"
+          ],
+          "name": "I2C2RST",
+          "description": "I2C 2复位 (I2C 2 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位I2C 2。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "21"
+          ],
+          "name": "I2C1RST",
+          "description": "I2C 1复位 (I2C 1 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位I2C 1。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "20"
+          ],
+          "name": "UART5RST",
+          "description": "UART5复位 (UART 5 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位UART5。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "19"
+          ],
+          "name": "UART4RST",
+          "description": "UART4复位 (UART 4 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位UART4。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "18"
+          ],
+          "name": "USART3RST",
+          "description": "USART3复位 (USART 3 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位USART3。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "17"
+          ],
+          "name": "USART2RST",
+          "description": "USART2复位 (USART 2 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位USART2。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "16"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "15"
+          ],
+          "name": "SPI3RST SPI3 复位 (SPI 3 reset) 由软件置’1’或清’0’ 0",
+          "description": "无作用； 1：复位SPI3。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "14"
+          ],
+          "name": "SPI2RST",
+          "description": "SPI2复位 (SPI 2 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位SPI2。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "13:12"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "11"
+          ],
+          "name": "WWDGRST",
+          "description": "窗口看门狗复位 (Window watchdog reset) 由软件置’1’或清’0’ 0：无作用； 1：复位窗口看门狗。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "10:6"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "5"
+          ],
+          "name": "TIM7RST",
+          "description": "定时器7复位 (Timer 7 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位TIM7定时器。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "4"
+          ],
+          "name": "TIM6RST",
+          "description": "定时器6复位 (Timer 6 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位TIM6定时器。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "3"
+          ],
+          "name": "TIM5RST",
+          "description": "定时器5复位 (Timer 5 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位TIM5定时器。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "2"
+          ],
+          "name": "TIM4RST",
+          "description": "定时器4复位 (Timer 4 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位TIM4定时器。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "1"
+          ],
+          "name": "TIM3RST",
+          "description": "定时器3复位 (Timer 3 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位TIM3定时器。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "0"
+          ],
+          "name": "TIM2RST",
+          "description": "定时器2复位 (Timer 2 reset) 由软件置’1’或清’0’ 0：无作用； 1：复位TIM2定时器。",
+          "enum": []
+        }
+      ]
+    },
+    {
+      "register": "RCC_AHBENR",
+      "section": "6.3.6",
+      "title": "AHB外设时钟使能",
+      "offset": "0x014",
+      "reset": "0x0000 0014",
+      "fields": [
+        {
+          "bits": [
+            "31:11"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "10"
+          ],
+          "name": "SDIOEN",
+          "description": "SDIO时钟使能 (SDIO clock enable) 由软件置’1’或清’0’。 0：SDIO时钟关闭； 1：SDIO时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "9"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "8"
+          ],
+          "name": "FSMCEN",
+          "description": "FSMC时钟使能 (FSMC clock enable) 由软件置’1’或清’0’。 0：FSMC时钟关闭； 1：FSMC时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "7"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "6"
+          ],
+          "name": "CRCEN",
+          "description": "CRC时钟使能 (CRC clock enable) 由软件置’1’或清’0’。 0：CRC时钟关闭； 1：CRC时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "5"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "4"
+          ],
+          "name": "FLITFEN",
+          "description": "闪存接口电路时钟使能 (FLITF clock enable) 由软件置’1’或清’0’来开启或关闭睡眠模式时闪存接口电路时钟。 0：睡眠模式时闪存接口电路时钟关闭； 1：睡眠模式时闪存接口电路时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "3"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "2"
+          ],
+          "name": "SRAMEN",
+          "description": "SRAM时钟使能 (SRAM interface clock enable) 由软件置’1’或清’0’来开启或关闭睡眠模式时SRAM时钟。 0：睡眠模式时SRAM时钟关闭； 1：睡眠模式时SRAM时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "1"
+          ],
+          "name": "DMA2EN",
+          "description": "DMA2时钟使能 (DMA2 clock enable) 由软件置’1’或清’0’。 0：DMA2时钟关闭； 1：DMA2时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "0"
+          ],
+          "name": "DMA1EN",
+          "description": "DMA1时钟使能 (DMA1 clock enable) 由软件置’1’或清’0’。 0：DMA1时钟关闭； 1：DMA1时钟开启。",
+          "enum": []
+        }
+      ]
+    },
+    {
+      "register": "RCC_APB2ENR",
+      "section": "6.3.7",
+      "title": "APB2 外设时钟使能",
+      "offset": "0x018",
+      "reset": "0x0000 0000",
+      "fields": [
+        {
+          "bits": [
+            "31:16"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "15"
+          ],
+          "name": "ADC3EN",
+          "description": "ADC3接口时钟使能 (ADC 3 interface clock enable) 由软件置’1’或清’0’ 0：ADC3接口时钟关闭； 1：ADC3接口时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "14"
+          ],
+          "name": "USART1EN",
+          "description": "USART1时钟使能 (USART1 clock enable) 由软件置’1’或清’0’ 0：USART1时钟关闭； 1：USART1时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "13"
+          ],
+          "name": "TIM8EN",
+          "description": "TIM8定时器时钟使能 (TIM8 Timer clock enable) 由软件置’1’或清’0’ 0：TIM8定时器时钟关闭； 1：TIM8定时器时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "12"
+          ],
+          "name": "SPI1EN",
+          "description": "SPI1时钟使能 (SPI 1 clock enable) 由软件置’1’或清’0’ 0：SPI1时钟关闭； 1：SPI1时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "11"
+          ],
+          "name": "TIM1EN",
+          "description": "TIM1定时器时钟使能 (TIM1 Timer clock enable) 由软件置’1’或清’0’ 0：TIM1定时器时钟关闭； 1：TIM1定时器时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "10"
+          ],
+          "name": "ADC2EN",
+          "description": "ADC2接口时钟使能 (ADC 2 interface clock enable) 由软件置’1’或清’0’ 0：ADC2接口时钟关闭； 1：ADC2接口时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "9"
+          ],
+          "name": "ADC1EN",
+          "description": "ADC1接口时钟使能 (ADC 1 interface clock enable) 由软件置’1’或清’0’ 0：ADC1接口时钟关闭； 1：ADC1接口时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "8"
+          ],
+          "name": "IOPGEN",
+          "description": "IO端口G时钟使能 (I/O port G clock enable) 由软件置’1’或清’0’ 0：IO端口G时钟关闭； 1：IO端口G时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "7"
+          ],
+          "name": "IOPFEN",
+          "description": "IO端口F时钟使能 (I/O port F clock enable) 由软件置’1’或清’0’ 0：IO端口F时钟关闭； 1：IO端口F时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "6"
+          ],
+          "name": "IOPEEN",
+          "description": "IO端口E时钟使能 (I/O port E clock enable) 由软件置’1’或清’0’ 0：IO端口E时钟关闭； 1：IO端口E时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "5"
+          ],
+          "name": "IOPDEN",
+          "description": "IO端口D时钟使能 (I/O port D clock enable) 由软件置’1’或清’0’ 0：IO端口D时钟关闭； 1：IO端口D时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "4"
+          ],
+          "name": "IOPCEN",
+          "description": "IO端口C时钟使能 (I/O port C clock enable) 由软件置’1’或清’0’ 0：IO端口C时钟关闭； 1：IO端口C时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "3"
+          ],
+          "name": "IOPBEN",
+          "description": "IO端口B时钟使能 (I/O port B clock enable) 由软件置’1’或清’0’ 0：IO端口B时钟关闭； 1：IO端口B时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "2"
+          ],
+          "name": "IOPAEN",
+          "description": "IO端口A时钟使能 (I/O port A clock enable) 由软件置’1’或清’0’ 0：IO端口A时钟关闭； 1：IO端口A时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "1"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "0"
+          ],
+          "name": "AFIOEN",
+          "description": "辅助功能IO时钟使能 (Alternate function I/O clock enable) 由软件置’1’或清’0’ 0：辅助功能IO时钟关闭； 1：辅助功能IO时钟开启。",
+          "enum": []
+        }
+      ]
+    },
+    {
+      "register": "RCC_APB1ENR",
+      "section": "6.3.8",
+      "title": "APB1 外设时钟使能",
+      "offset": "0x01C",
+      "reset": "0x0000 0000",
+      "fields": [
+        {
+          "bits": [
+            "31:30"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "29"
+          ],
+          "name": "DACEN",
+          "description": "DAC接口时钟使能 (DAC interface clock enable) 由软件置’1’或清’0’ 0：DAC接口时钟关闭； 1：DAC接口时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "28"
+          ],
+          "name": "PWREN",
+          "description": "电源接口时钟使能 (Power interface clock enable) 由软件置’1’或清’0’ 0：电源接口时钟关闭； 1：电源接口时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "27"
+          ],
+          "name": "BKPEN",
+          "description": "备份接口时钟使能 (Backup interface clock enable) 由软件置’1’或清’0’ 0：备份接口时钟关闭； 1：备份接口时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "26"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "25"
+          ],
+          "name": "CANEN",
+          "description": "CAN时钟使能 (CAN clock enable) 由软件置’1’或清’0’ 0：CAN时钟关闭； 1：CAN时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "24"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "23"
+          ],
+          "name": "USBEN",
+          "description": "USB时钟使能 (USB clock enable) 由软件置’1’或清’0’ 0：USB时钟关闭； 1：USB时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "22"
+          ],
+          "name": "I2C2EN",
+          "description": "I2C 2时钟使能 (I2C 2 clock enable) 由软件置’1’或清’0’ 0：I2C 2时钟关闭； 1：I2C 2时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "21"
+          ],
+          "name": "I2C1EN",
+          "description": "I2C 1时钟使能 (I2C 1 clock enable) 由软件置’1’或清’0’ 0：I2C 1时钟关闭； 1：I2C 1时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "20"
+          ],
+          "name": "UART5EN",
+          "description": "UART5时钟使能 (UART 5 clock enable) 由软件置’1’或清’0’ 0：UART5时钟关闭； 1：UART5时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "19"
+          ],
+          "name": "UART4EN",
+          "description": "UART4时钟使能 (UART 4 clock enable) 由软件置’1’或清’0’ 0：UART4时钟关闭； 1：UART4时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "18"
+          ],
+          "name": "USART3EN",
+          "description": "USART3时钟使能 (USART 3 clock enable) 由软件置’1’或清’0’ 0：USART3时钟关闭； 1：USART3时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "17"
+          ],
+          "name": "USART2EN",
+          "description": "USART2时钟使能 (USART 2 clock enable) 由软件置’1’或清’0’ 0：USART2时钟关闭； 1：USART2时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "16"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "15"
+          ],
+          "name": "SPI3EN",
+          "description": "SPI 3时钟使能 (SPI 3 clock enable) 由软件置’1’或清’0’ 0：SPI 3时钟关闭； 1：SPI 3时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "14"
+          ],
+          "name": "SPI2EN",
+          "description": "SPI 2时钟使能 (SPI 2 clock enable) 由软件置’1’或清’0’ 0：SPI 2时钟关闭； 1：SPI 2时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "13:12"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "11"
+          ],
+          "name": "WWDGEN",
+          "description": "窗口看门狗时钟使能 (Window watchdog clock enable) 由软件置’1’或清’0’ 0：窗口看门狗时钟关闭； 1：窗口看门狗时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "10:6"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "5"
+          ],
+          "name": "TIM7EN",
+          "description": "定时器7时钟使能 (Timer 7 clock enable) 由软件置’1’或清’0’ 0：定时器7时钟关闭； 1：定时器7时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "4"
+          ],
+          "name": "TIM6EN",
+          "description": "定时器6时钟使能 (Timer 6 clock enable) 由软件置’1’或清’0’ 0：定时器6时钟关闭； 1：定时器6时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "3"
+          ],
+          "name": "TIM5EN",
+          "description": "定时器5时钟使能 (Timer 5 clock enable) 由软件置’1’或清’0’ 0：定时器5时钟关闭； 1：定时器5时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "2"
+          ],
+          "name": "TIM4EN",
+          "description": "定时器4时钟使能 (Timer 4 clock enable) 由软件置’1’或清’0’ 0：定时器4时钟关闭； 1：定时器4时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "1"
+          ],
+          "name": "TIM3EN",
+          "description": "定时器3时钟使能 (Timer 3 clock enable) 由软件置’1’或清’0’ 0：定时器3时钟关闭； 1：定时器3时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "0"
+          ],
+          "name": "TIM2EN",
+          "description": "定时器2时钟使能 (Timer 2 clock enable) 由软件置’1’或清’0’ 0：定时器2时钟关闭； 1：定时器2时钟开启。",
+          "enum": []
+        }
+      ]
+    },
+    {
+      "register": "RCC_BDCR",
+      "section": "6.3.9",
+      "title": "备份域控制",
+      "offset": "0x020",
+      "reset": "0x0000 0000",
+      "fields": [
+        {
+          "bits": [
+            "31:17"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "16"
+          ],
+          "name": "BDRST",
+          "description": "备份域软件复位 (Backup domain software reset) 由软件置’1’或清’0’ 0：复位未激活； 1：复位整个备份域。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "15"
+          ],
+          "name": "RTCEN",
+          "description": "RTC时钟使能 (RTC clock enable) 由软件置’1’或清’0’ 0：RTC时钟关闭； 1：RTC时钟开启。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "14:10"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "9:8"
+          ],
+          "name": "RTCSEL[1:0]",
+          "description": "RTC时钟源选择 (RTC clock source selection) 由软件设置来选择RTC时钟源。一旦RTC时钟源被选定，直到下次后备域被复位，它不能在被 改变。可通过设置BDRST位来清除。 00：无时钟； 01：LSE振荡器作为RTC时钟； 10：LSI振荡器作为RTC时钟； 11：HSE振荡器在128分频后作为RTC时钟。",
+          "enum": [
+            {
+              "value": "00",
+              "meaning": "无时钟；"
+            },
+            {
+              "value": "01",
+              "meaning": "LSE振荡器作为RTC时钟；"
+            },
+            {
+              "value": "10",
+              "meaning": "LSI振荡器作为RTC时钟；"
+            },
+            {
+              "value": "11",
+              "meaning": "HSE振荡器在128分频后作为RTC时钟。"
+            }
+          ]
+        },
+        {
+          "bits": [
+            "7:3"
+          ],
+          "name": "",
+          "description": "保留，始终读为0。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "2"
+          ],
+          "name": "LSEBYP",
+          "description": "外部低速时钟振荡器旁路 (External low-speed oscillator bypass) 在调试模式下由软件置’1’或清’0’来旁路LSE。只有在外部32kHz振荡器关闭时，才能写入该位 0：LSE时钟未被旁路； 1：LSE时钟被旁路。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "1"
+          ],
+          "name": "LSERDY",
+          "description": "外部低速LSE就绪 (External low-speed oscillator ready) 由硬件置’1’或清’0’来指示是否外部32kHz振荡器就绪。在LSEON被清零后，该位需要6个外部 低速振荡器的周期才被清零。 0：外部32kHz振荡器未就绪； 1：外部32kHz振荡器就绪。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "0"
+          ],
+          "name": "LSEON",
+          "description": "外部低速振荡器使能 (External low-speed oscillator enable) 由软件置’1’或清’0’ 0：外部32kHz振荡器关闭； 1：外部32kHz振荡器开启。",
+          "enum": []
+        }
+      ]
+    },
+    {
+      "register": "RCC_CSR",
+      "section": "6.3.10",
+      "title": "控制/状态",
+      "offset": "0x024",
+      "reset": "0x0C00 0000",
+      "fields": [
+        {
+          "bits": [
+            "31"
+          ],
+          "name": "LPWRRSTF",
+          "description": "低功耗复位标志 (Low-power reset flag) 在低功耗管理复位发生时由硬件置’1’；由软件通过写RMVF位清除。 0：无低功耗管理复位发生; 1：发生低功耗管理复位. 关于低功耗管理复位的详细信息，请参考6.1.1节的”低功耗管理复位”。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "30"
+          ],
+          "name": "WWDGRSTF",
+          "description": "窗口看门狗复位标志 (Window watchdog reset flag) 在窗口看门狗复位发生时由硬件置’1’；由软件通过写RMVF位清除。 0：无窗口看门狗复位发生； 1：发生窗口看门狗复位。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "29"
+          ],
+          "name": "IWDGRSTF",
+          "description": "独立看门狗复位标志 (Independent watchdog reset flag) 在独立看门狗复位发生在V 区域时由硬件置’1’；由软件通过写RMVF位清除。 DD 0：无独立看门狗复位发生； 1：发生独立看门狗复位。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "28"
+          ],
+          "name": "SFTRSTF",
+          "description": "软件复位标志 (Software reset flag) 在软件复位发生时由硬件置’1’；由软件通过写RMVF位清除。 0：无软件复位发生； 1：发生软件复位。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "27"
+          ],
+          "name": "PORRSTF",
+          "description": "上电/掉电复位标志 (POR/PDR reset flag) 在上电/掉电复位发生时由硬件置’1’；由软件通过写RMVF位清除。 0：无上电/掉电复位发生； 1：发生上电/掉电复位。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "26"
+          ],
+          "name": "PINRSTF",
+          "description": "NRST引脚复位标志 (PIN reset flag) 在NRST引脚复位发生时由硬件置’1’；由软件通过写RMVF位清除。 0：无NRST引脚复位发生； 1：发生NRST引脚复位。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "25"
+          ],
+          "name": "",
+          "description": "保留，读操作返回0",
+          "enum": []
+        },
+        {
+          "bits": [
+            "24"
+          ],
+          "name": "RMVF",
+          "description": "清除复位标志 (Remove reset flag) 由软件置’1’来清除复位标志。 0：无作用； 1：清除复位标志。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "23:2"
+          ],
+          "name": "",
+          "description": "保留，读操作返回0",
+          "enum": []
+        },
+        {
+          "bits": [
+            "1"
+          ],
+          "name": "LSIRDY",
+          "description": "内部低速振荡器就绪 (Internal low-speed oscillator ready) 由硬件置’1或清’0’来指示内部40kHz RC振荡器是否就绪。在LSION清零后，3个内部40kHz RC 振荡器的周期后LSIRDY被清零。 0：内部40kHz RC振荡器时钟未就绪； 1：内部40kHz RC振荡器时钟就绪。",
+          "enum": []
+        },
+        {
+          "bits": [
+            "0"
+          ],
+          "name": "LSION",
+          "description": "内部低速振荡器使能 (Internal low-speed oscillator enable) 由软件置’1或清’0’。 0：内部40kHz RC振荡器关闭； 1：内部40kHz RC振荡器开启。",
+          "enum": []
+        }
+      ]
+    }
+  ],
+  "register_maps": [
+    {
+      "offset": "000h",
+      "register": "RCC_CR",
+      "reset": ""
+    },
+    {
+      "offset": "004h",
+      "register": "RCC_CFGR",
+      "reset": ""
+    },
+    {
+      "offset": "008h",
+      "register": "RCC_CIR",
+      "reset": ""
+    },
+    {
+      "offset": "00Ch",
+      "register": "RCC_APB2RSTR",
+      "reset": ""
+    },
+    {
+      "offset": "010h",
+      "register": "RCC_APB1RSTR",
+      "reset": ""
+    },
+    {
+      "offset": "014h",
+      "register": "RCC_AHBENR",
+      "reset": ""
+    },
+    {
+      "offset": "018h",
+      "register": "RCC_APB2ENR",
+      "reset": ""
+    },
+    {
+      "offset": "01Ch",
+      "register": "RCC_APB1ENR",
+      "reset": ""
+    },
+    {
+      "offset": "020h",
+      "register": "RCC_BDCR",
+      "reset": ""
+    },
+    {
+      "offset": "024h",
+      "register": "RCC_CSR",
+      "reset": ""
+    }
+  ],
+  "bitmap_layouts": [
+    {
+      "page": 60,
+      "layout": {}
+    },
+    {
+      "page": 61,
+      "layout": {
+        "bit_row": [
+          "31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "name_row": [
+          "ADCPRE[1:0]",
+          "PPRE2[2:0]",
+          "PPRE1[2:0]",
+          "HPRE[3:0]",
+          "",
+          "",
+          "SWS[1:0]",
+          "SW[1:0]",
+          ""
+        ]
+      }
+    },
+    {
+      "page": 63,
+      "layout": {}
+    },
+    {
+      "page": 65,
+      "layout": {}
+    },
+    {
+      "page": 67,
+      "layout": {}
+    },
+    {
+      "page": 69,
+      "layout": {}
+    },
+    {
+      "page": 70,
+      "layout": {}
+    },
+    {
+      "page": 72,
+      "layout": {}
+    },
+    {
+      "page": 74,
+      "layout": {
+        "bit_row": [
+          "31 30 29 28 27 26 25 24 23 22 21 20 19 18 17 16",
+          "",
+          "",
+          "",
+          "",
+          "",
+          ""
+        ],
+        "name_row": [
+          "RTC EN",
+          "保留",
+          "RTCSEL[1:0]",
+          "保留",
+          "LSE BYP",
+          "LSE RDY",
+          "LSEON"
+        ]
+      }
+    },
+    {
+      "page": 75,
+      "layout": {}
+    }
+  ],
+  "references": {
+    "tables": [
+      1,
+      15,
+      55
+    ],
+    "chapters": [
+      1
+    ]
+  },
+  "source_pdf": "D:\\Users\\Administrator\\wxw\\mcp_dev\\sucai_pdf\\PMC1111.pdf"
+}
